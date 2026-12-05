@@ -1,783 +1,547 @@
 <!DOCTYPE html>
 <html lang="mn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Усан Дулаан Хуримтлуулагч ба Байшингийн Халаалтын Тооцоолуур</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Гулсуур (Range Slider) загвар */
-        input[type=range] {
-            -webkit-appearance: none;
-            appearance: none;
-            background: transparent;
-            cursor: pointer;
-        }
-        input[type=range]::-webkit-slider-runnable-track {
-            height: 8px;
-            border-radius: 999px;
-            background: #e2e8f0;
-        }
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            height: 22px;
-            width: 22px;
-            border-radius: 50%;
-            background: #ea580c;
-            border: 3px solid #ffffff;
-            box-shadow: 0 2px 6px rgba(234, 88, 12, 0.4);
-            margin-top: -7px;
-            transition: transform 0.15s ease, background-color 0.15s ease;
-        }
-        input[type=range]::-webkit-slider-thumb:hover {
-            transform: scale(1.12);
-            background: #c2410c;
-        }
-        input[type=number]::-webkit-inner-spin-button,
-        input[type=number]::-webkit-outer-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-        input[type=number] {
-            -moz-appearance: textfield;
-        }
-        .water-transition {
-            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Усан дулаан хуримтлуулагч ба Халаалтын тооцоолуур</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --green: #15803d;
+      --green-light: #dcfce7;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #fff;
+      padding: 22px 20px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.18);
+    }
+    header h1 { font-size: 1.35rem; margin-bottom: 6px; }
+    header p { font-size: 0.9rem; opacity: 0.92; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #0f172a;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 0.86rem; font-weight: 600; color: #334155; }
+    .val-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+    .val-pill {
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    input[type="number"], select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat.highlight {
+      background: var(--primary-light);
+      border-color: #99f6e4;
+    }
+    .stat.profit {
+      background: var(--green-light);
+      border-color: #86efac;
+    }
+    .stat.warn {
+      background: var(--accent-light);
+      border-color: #fde68a;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .stat-value { font-size: 1.25rem; font-weight: 800; color: #0f172a; }
+    .stat.highlight .stat-value { color: #0f766e; }
+    .stat.profit .stat-value { color: #15803d; }
+    .stat-sub { font-size: 0.75rem; color: #475569; margin-top: 3px; }
+
+    .btn-sync {
+      margin-top: 14px;
+      width: 100%;
+      padding: 11px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sync:hover { background: #115e59; }
+
+    .bar-wrap {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .bar-row { margin-bottom: 10px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .bar-bg {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 12px;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--primary);
+    }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 10px 0 24px;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-orange-500 selection:text-white min-h-screen">
+<body>
+<div class="container">
+  <header>
+    <h1>Усан дулаан хуримтлуулагч ба Халаалтын тооцоолуур</h1>
+    <p>Байшингийн дулаан алдагдал, савны багтаамж болон Монголын шөнийн тарифын хөнгөлөлтийн (220В / 380В) бодит хэмнэлтийг тооцоолох хөтөч</p>
+  </header>
 
-    <!-- Толгой хэсэг -->
-    <header class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white shadow-md sticky top-0 z-30">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/30 flex-shrink-0">
-                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z" />
-                    </svg>
-                </div>
-                <div>
-                    <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Дулаан Хуримтлуулагч Савны Тооцоолуур</h1>
-                    <p class="text-xs text-slate-300">Байшиндаа тохирох усны сав болон халаагчийн чадлыг хялбар тооцох</p>
-                </div>
-            </div>
-
-            <!-- Энгийн томьёоны санамж -->
-            <div class="hidden md:flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-xl text-xs">
-                <span class="text-amber-300 font-semibold">Алтан дүрэм:</span>
-                <span>1,000 л ус (40°C зөрүү) = <strong class="text-white">46.5 кВт·ц</strong> дулаан</span>
-            </div>
-        </div>
-    </header>
-
-    <!-- Үндсэн хэсэг -->
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-
-        <!-- Горим сонгох 2 том таб -->
-        <div class="bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-            <button id="tabHouseBtn" onclick="switchTab('house')" class="flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl font-semibold text-sm sm:text-base bg-orange-600 text-white shadow-sm transition-all">
-                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                </svg>
-                <span>1. Байшингийн талбайгаар сонгох</span>
-            </button>
-            <button id="tabTankBtn" onclick="switchTab('tank')" class="flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl font-semibold text-sm sm:text-base text-slate-600 hover:bg-slate-100 transition-all">
-                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                </svg>
-                <span>2. Савны литрээр дулаан бодох</span>
-            </button>
-        </div>
-
-        <!-- Гол 2 багана: Зүүн талд оролт, Баруун талд үр дүн -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-            <!-- ЗҮҮН БАГАНА: Мэдээлэл оруулах хэсэг (7 багана) -->
-            <div class="lg:col-span-7 space-y-6">
-
-                <!-- ==================== ТАБ 1: БАЙШИНГИЙН ТАЛБАЙГААР СОНГОХ ==================== -->
-                <div id="panelHouse" class="space-y-5">
-                    
-                    <!-- Алхам 1: Талбай -->
-                    <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Алхам 1</span>
-                                <h2 class="text-lg font-bold text-slate-900">Байшингийн халаах талбай хэд вэ?</h2>
-                            </div>
-                            <div class="flex items-center bg-orange-50 border-2 border-orange-200 rounded-xl px-3.5 py-1.5 focus-within:border-orange-500">
-                                <input type="number" id="houseAreaInput" value="100" min="20" max="500" step="5" class="w-20 bg-transparent text-right font-extrabold text-xl text-orange-700 focus:outline-none">
-                                <span class="ml-1.5 font-semibold text-orange-800 text-sm">м²</span>
-                            </div>
-                        </div>
-                        <input type="range" id="houseAreaSlider" min="20" max="400" step="5" value="100" class="w-full mb-3">
-                        <div class="flex flex-wrap gap-1.5">
-                            <button onclick="setHouseArea(60)" class="area-preset px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 transition">60 м² (Жижиг)</button>
-                            <button onclick="setHouseArea(100)" class="area-preset px-3 py-1 text-xs font-semibold rounded-lg bg-orange-600 text-white transition">100 м² (Дундаж)</button>
-                            <button onclick="setHouseArea(150)" class="area-preset px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 transition">150 м² (Том)</button>
-                            <button onclick="setHouseArea(200)" class="area-preset px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 transition">200 м² (2 давхар)</button>
-                        </div>
-                    </section>
-
-                    <!-- Алхам 2: Дулаалгын чанар -->
-                    <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
-                        <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Алхам 2</span>
-                        <h2 class="text-lg font-bold text-slate-900 mb-1">Байшингийн дулаалга ямар вэ?</h2>
-                        <p class="text-xs text-slate-500 mb-4">Дулаан алдагдлыг зөв тооцоход хамгийн чухал үзүүлэлт</p>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <button onclick="setInsulation('good')" id="insGood" class="ins-card text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-orange-300 transition-all">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="font-bold text-sm text-slate-900">Сайн дулаалга</span>
-                                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-700">~55 Вт/м²</span>
-                                </div>
-                                <p class="text-xs text-slate-500 leading-relaxed">Зузаан хөөс/хөвөн дулаалгатай, вакум цонхтой, сийгэлтгүй шинэ байшин.</p>
-                            </button>
-
-                            <button onclick="setInsulation('medium')" id="insMedium" class="ins-card text-left p-3.5 rounded-xl border-2 border-orange-500 bg-orange-50/50 transition-all">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="font-bold text-sm text-slate-900">Дундаж дулаалга</span>
-                                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">~80 Вт/м²</span>
-                                </div>
-                                <p class="text-xs text-slate-600 leading-relaxed">Ердийн стандартын дулаалгатай тоосгон, блокон эсвэл дүнзэн байшин.</p>
-                            </button>
-
-                            <button onclick="setInsulation('poor')" id="insPoor" class="ins-card text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-orange-300 transition-all">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="font-bold text-sm text-slate-900">Дулаалга сул</span>
-                                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-700">~110 Вт/м²</span>
-                                </div>
-                                <p class="text-xs text-slate-500 leading-relaxed">Хуучин байшин, тааз/шалны дулаалга нимгэн эсвэл цонх хаалгаар сийгдэг.</p>
-                            </button>
-                        </div>
-                    </section>
-
-                    <!-- Алхам 3: Гадаах хүйтний хэм & Дулаан барих цаг -->
-                    <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-5">
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Алхам 3</span>
-                            <h2 class="text-lg font-bold text-slate-900 mb-3">Гадаа агаарын хэм (Улирал)</h2>
-                            <div class="grid grid-cols-3 gap-2.5">
-                                <button onclick="setClimate(0.5)" id="climMild" class="clim-btn p-3 rounded-xl border-2 border-slate-200 text-center hover:border-orange-300 transition">
-                                    <div class="text-xs font-semibold text-slate-500">Намар / Хавар</div>
-                                    <div class="font-bold text-sm sm:text-base text-slate-800 mt-0.5">-10°C орчим</div>
-                                </button>
-                                <button onclick="setClimate(0.75)" id="climAvg" class="clim-btn p-3 rounded-xl border-2 border-slate-200 text-center hover:border-orange-300 transition">
-                                    <div class="text-xs font-semibold text-slate-500">Өвлийн дундаж</div>
-                                    <div class="font-bold text-sm sm:text-base text-slate-800 mt-0.5">-25°C орчим</div>
-                                </button>
-                                <button onclick="setClimate(1.0)" id="climCold" class="clim-btn p-3 rounded-xl border-2 border-orange-500 bg-orange-50/60 text-center transition">
-                                    <div class="text-xs font-semibold text-orange-700">Ид хүйтэн (100%)</div>
-                                    <div class="font-bold text-sm sm:text-base text-slate-900 mt-0.5">-35°C ... -40°C</div>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="pt-4 border-t border-slate-100">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                <div>
-                                    <h3 class="text-base font-bold text-slate-900">Халаагч унтарсны дараа хэдэн цаг дулаан барих вэ?</h3>
-                                    <p class="text-xs text-slate-500">Жишээ нь: Шөнийн тарифаар (21:00–06:00) халаагаад өдөр нь 10–14 цаг дулаанаа барих</p>
-                                </div>
-                                <div class="flex items-center bg-slate-100 border border-slate-300 rounded-xl px-3 py-1.5">
-                                    <input type="number" id="holdHoursInput" value="10" min="3" max="24" step="1" class="w-12 bg-transparent text-right font-extrabold text-lg text-slate-900 focus:outline-none">
-                                    <span class="ml-1.5 text-sm font-semibold text-slate-600">цаг</span>
-                                </div>
-                            </div>
-                            <input type="range" id="holdHoursSlider" min="4" max="24" step="1" value="10" class="w-full">
-                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-                                <span>4 цаг (Галлагааны завсар)</span>
-                                <span>10–12 цаг (Шөнийн тариф)</span>
-                                <span>24 цаг (Бүтэн хоног)</span>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-
-                <!-- ==================== ТАБ 2: САВНЫ ЛИТРЭЭР ДУЛААН БОДОХ ==================== -->
-                <div id="panelTank" class="hidden space-y-5">
-                    
-                    <!-- Савны багтаамж -->
-                    <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <div>
-                                <h2 class="text-lg font-bold text-slate-900">Савны багтаамж (Литр)</h2>
-                                <p class="text-xs text-slate-500">Таны сонгосон эсвэл байгаа усны савны хэмжээ</p>
-                            </div>
-                            <div class="flex items-center bg-orange-50 border-2 border-orange-200 rounded-xl px-3.5 py-1.5">
-                                <input type="number" id="tankVolInput" value="900" min="100" max="5000" step="50" class="w-20 bg-transparent text-right font-extrabold text-xl text-orange-700 focus:outline-none">
-                                <span class="ml-1.5 font-semibold text-orange-800 text-sm">литр</span>
-                            </div>
-                        </div>
-                        <input type="range" id="tankVolSlider" min="200" max="2500" step="50" value="900" class="w-full mb-3">
-                        <div class="flex flex-wrap gap-1.5">
-                            <button onclick="setTankVol(300)" class="vol-preset px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 transition">300 л</button>
-                            <button onclick="setTankVol(500)" class="vol-preset px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 transition">500 л</button>
-                            <button onclick="setTankVol(800)" class="vol-preset px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 transition">800 л</button>
-                            <button onclick="setTankVol(900)" class="vol-preset px-2.5 py-1 text-xs font-semibold rounded-lg bg-orange-600 text-white transition">900 л</button>
-                            <button onclick="setTankVol(1000)" class="vol-preset px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 transition">1000 л</button>
-                            <button onclick="setTankVol(1500)" class="vol-preset px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 transition">1500 л</button>
-                        </div>
-                    </section>
-
-                    <!-- Усны температурын зөрүү (Дельта) -->
-                    <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <div>
-                                <h2 class="text-lg font-bold text-slate-900">Усны халах хэм (Температурын зөрүү)</h2>
-                                <p class="text-xs text-slate-500">Савны усыг хэдэн градусаас хэд хүртэл халаах вэ?</p>
-                            </div>
-                            <div class="bg-amber-100 text-amber-900 px-3 py-1 rounded-xl font-bold text-sm">
-                                Зөрүү (Дельта): <span id="deltaDisplay" class="text-base">40</span>°C
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-                            <div class="bg-sky-50/70 p-3.5 rounded-xl border border-sky-200">
-                                <div class="flex justify-between items-center mb-1.5">
-                                    <span class="text-xs font-bold text-sky-900">Эхлэх усны хэм (Хөрсөн үе)</span>
-                                    <span class="font-extrabold text-sky-700 text-base"><span id="tStartLabel">45</span>°C</span>
-                                </div>
-                                <input type="range" id="tStartSlider" min="25" max="65" step="1" value="45" class="w-full">
-                                <p class="text-[11px] text-sky-700/80 mt-1">Паар руу өгөх хамгийн бага дулаан ус</p>
-                            </div>
-
-                            <div class="bg-rose-50/70 p-3.5 rounded-xl border border-rose-200">
-                                <div class="flex justify-between items-center mb-1.5">
-                                    <span class="text-xs font-bold text-rose-900">Халаах эцсийн хэм (Дүүрсэн үе)</span>
-                                    <span class="font-extrabold text-rose-700 text-base"><span id="tEndLabel">85</span>°C</span>
-                                </div>
-                                <input type="range" id="tEndSlider" min="50" max="95" step="1" value="85" class="w-full">
-                                <p class="text-[11px] text-rose-700/80 mt-1">Буцлахаас сэргийлж 85–90°C байвал аюулгүй</p>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Халаагч ба Байшингийн хэрэглээ -->
-                    <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
-                        <h2 class="text-lg font-bold text-slate-900 mb-3">Халаах чадал ба Байшингийн хэрэглээ</h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                                <div class="flex justify-between items-center mb-2">
-                                    <span class="text-xs font-bold text-slate-700">ТЭН эсвэл зуухны чадал</span>
-                                    <div class="flex items-center bg-white px-2.5 py-1 rounded-lg border border-slate-300">
-                                        <input type="number" id="heaterKwInput" value="9" min="1" max="100" step="0.5" class="w-12 text-right font-bold text-sm text-orange-600 focus:outline-none">
-                                        <span class="text-xs text-slate-500 ml-1">кВт</span>
-                                    </div>
-                                </div>
-                                <input type="range" id="heaterKwSlider" min="2" max="36" step="1" value="9" class="w-full">
-                            </div>
-
-                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                                <div class="flex justify-between items-center mb-2">
-                                    <span class="text-xs font-bold text-slate-700">Байшингийн дулаан алдагдал</span>
-                                    <div class="flex items-center bg-white px-2.5 py-1 rounded-lg border border-slate-300">
-                                        <input type="number" id="houseLoadKwInput" value="5" min="0.5" max="80" step="0.5" class="w-12 text-right font-bold text-sm text-blue-600 focus:outline-none">
-                                        <span class="text-xs text-slate-500 ml-1">кВт</span>
-                                    </div>
-                                </div>
-                                <input type="range" id="houseLoadKwSlider" min="1" max="25" step="0.5" value="5" class="w-full">
-                            </div>
-                        </div>
-                    </section>
-                </div>
-
-                <!-- Энгийн хэрэглэгчид өгөх практик зөвлөгөө -->
-                <section class="bg-amber-50/90 border border-amber-200 rounded-2xl p-5 space-y-2.5">
-                    <div class="flex items-center gap-2 text-amber-900 font-bold text-sm">
-                        <svg class="w-5 h-5 text-amber-600 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <span>Мэдэхэд илүүдэхгүй 3 зөвлөгөө</span>
-                    </div>
-                    <ul class="text-xs text-amber-950/85 space-y-1.5 list-disc pl-5 leading-relaxed">
-                        <li><strong>Шөнийн хөнгөлөлттэй тариф:</strong> Улаанбаатар болон төвийн бүсэд оройн 21:00-оос өглөөний 06:00 хүртэл (9 цаг) цахилгаан хөнгөлөлттэй байдаг тул энэ хугацаанд саваа бүрэн халааж амжихаар чадалтай ТЭН сонгох нь хамгийн ашигтай.</li>
-                        <li><strong>Савны дулаалга:</strong> Савыг доод тал нь 10 см зузаан эрдэс хөвөн эсвэл полиуретан хөөсөөр сайтар дулаалахгүй бол хуримтлуулсан дулааны 15–20% нь өрөө рүү хий дэмий алдагддаг.</li>
-                        <li><strong>Ус тэлэх зай:</strong> Ус 45°C-аас 85°C хүртэл халахад эзлэхүүн нь ~2.5%-иар тэлдэг (1000 л саванд ~25 литр ус нэмэгдэнэ). Заавал тохирох тэлэлтийн сав (расширительный бак) тавиарай.</li>
-                    </ul>
-                </section>
-            </div>
-
-            <!-- БАРУУН БАГАНА: ТООЦООНЫ ҮР ДҮН БА САВНЫ ДҮРСЛЭЛ (5 багана) -->
-            <div class="lg:col-span-5 space-y-6">
-                
-                <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-200">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-lg font-bold text-slate-900">Тооцооны үр дүн</h2>
-                        <button onclick="copyResultText()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center gap-1.5 transition">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                            </svg>
-                            Хуулах
-                        </button>
-                    </div>
-
-                    <!-- Гол зөвлөмжийн карт (Таб 1 болон Таб 2-оос хамаарч өөрчлөгдөнө) -->
-                    <div class="bg-gradient-to-br from-orange-500 to-amber-600 rounded-2xl p-5 text-white shadow-lg shadow-orange-500/20 mb-5">
-                        <div id="mainResultSubtitle" class="text-xs font-medium text-orange-100 uppercase tracking-wide">Таны байшинд тохирох савны хэмжээ</div>
-                        <div class="flex items-baseline gap-2 mt-1">
-                            <span id="mainResultBig" class="text-3xl sm:text-4xl font-extrabold tracking-tight">1,850</span>
-                            <span id="mainResultUnit" class="text-lg font-bold text-orange-100">литр</span>
-                        </div>
-                        <div id="mainResultNote" class="mt-2 pt-2 border-t border-white/20 text-xs text-orange-50 leading-relaxed">
-                            Эсвэл 1,000 л сав 2 ширхэгийг зэрэгцүүлж холбовол тохиромжтой.
-                        </div>
-                    </div>
-
-                    <!-- Савны харагдах байдал + Нарийвчилсан үзүүлэлтүүд -->
-                    <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-5 bg-slate-50 p-4 rounded-2xl border border-slate-200/80 mb-5">
-                        
-                        <!-- Усан савны график -->
-                        <div class="flex flex-col items-center flex-shrink-0">
-                            <div class="w-7 h-2.5 bg-rose-600 rounded-t-md"></div>
-                            <div class="w-28 h-44 rounded-2xl p-1.5 bg-slate-300 shadow-inner relative">
-                                <div class="w-full h-full rounded-xl bg-slate-200 overflow-hidden relative flex flex-col justify-end">
-                                    <div id="visualWater" class="w-full water-transition" style="height: 92%; background: linear-gradient(180deg, #dc2626 0%, #f97316 50%, #0284c7 100%);"></div>
-                                    
-                                    <!-- Саван доторх бичиг -->
-                                    <div class="absolute inset-0 p-2 flex flex-col justify-between text-white font-bold text-[11px] pointer-events-none">
-                                        <div class="bg-black/30 backdrop-blur-[1px] px-1.5 py-0.5 rounded flex justify-between">
-                                            <span>Дээд:</span>
-                                            <span id="visTopTemp">85°C</span>
-                                        </div>
-                                        <div class="text-center">
-                                            <span id="visTankLiters" class="bg-black/40 px-2 py-0.5 rounded-md text-xs">1850 л</span>
-                                        </div>
-                                        <div class="bg-black/30 backdrop-blur-[1px] px-1.5 py-0.5 rounded flex justify-between">
-                                            <span>Доод:</span>
-                                            <span id="visBotTemp">45°C</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="w-20 flex justify-between px-1">
-                                <div class="w-2.5 h-2 bg-slate-400 rounded-b"></div>
-                                <div class="w-2.5 h-2 bg-slate-400 rounded-b"></div>
-                            </div>
-                        </div>
-
-                        <!-- Үзүүлэлтүүдийн жагсаалт -->
-                        <div class="flex-1 w-full space-y-2.5 text-xs">
-                            <div class="bg-white p-3 rounded-xl border border-slate-200/80 flex justify-between items-center">
-                                <span class="text-slate-500">Байшингийн дулаан алдагдал:</span>
-                                <span class="font-bold text-sm text-slate-900"><span id="resHouseLossKw">8.0</span> кВт/цаг</span>
-                            </div>
-
-                            <div class="bg-white p-3 rounded-xl border border-slate-200/80 flex justify-between items-center">
-                                <span class="text-slate-500">Саванд хуримтлагдах дулаан:</span>
-                                <span class="font-bold text-sm text-orange-600"><span id="resStoredKwh">80.0</span> кВт·ц</span>
-                            </div>
-
-                            <div class="bg-white p-3 rounded-xl border border-slate-200/80">
-                                <div class="flex justify-between items-center">
-                                    <span class="text-slate-500" id="resHeaterLabel">Санал болгох халаагч (ТЭН):</span>
-                                    <span class="font-bold text-sm text-emerald-700" id="resHeaterValue">18 кВт</span>
-                                </div>
-                                <p class="text-[11px] text-slate-400 mt-0.5" id="resHeaterHint">Шөнийн 9 цагт байшингаа халаах + саваа дүүргэх чадал</p>
-                            </div>
-
-                            <div class="bg-white p-3 rounded-xl border border-slate-200/80 flex justify-between items-center">
-                                <span class="text-slate-500">Ус тэлэх хэмжээ:</span>
-                                <span class="font-bold text-sm text-slate-800">+<span id="resExpansion">44</span> литр</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Түгээмэл савнуудын харьцуулах хүснэгт -->
-                    <div>
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Түгээмэл савны хэмжээнүүдийн жишиг (Дельта 40°C үед)</h3>
-                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                            <table class="w-full text-left border-collapse text-xs">
-                                <thead class="bg-slate-100 text-slate-600">
-                                    <tr>
-                                        <th class="py-2 px-3 font-semibold">Савны хэмжээ</th>
-                                        <th class="py-2 px-3 font-semibold">Тохирох байшин</th>
-                                        <th class="py-2 px-3 font-semibold">Дулаан нөөц</th>
-                                        <th class="py-2 px-3 font-semibold text-right">ТЭН чадал</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="refTableBody" class="divide-y divide-slate-100">
-                                    <!-- JS-ээр дүүргэнэ -->
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-[11px] text-slate-400 mt-1.5">* Хүснэгтийн мөр дээр дарж тухайн савны дэлгэрэнгүй тооцоог харна уу.</p>
-                    </div>
-                </section>
-
-            </div>
-        </div>
-    </main>
-
-    <!-- Мэдэгдэл харуулах жижиг цонх -->
-    <div id="toastBox" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        Тооцооны үр дүнг хууллаа!
+  <!-- 1-Р ХЭСЭГ -->
+  <section class="card">
+    <div class="card-title"><span class="badge">1</span> Байшингийн хэмжээгээр сав ба ТЭН сонгох</div>
+    <div class="grid">
+      <div class="field">
+        <div class="val-row"><label>Байшингийн талбай</label><span class="val-pill" id="areaVal">80 м²</span></div>
+        <input type="range" id="area" min="20" max="300" step="5" value="80" />
+      </div>
+      <div class="field">
+        <label>Дулаалгын чанар</label>
+        <select id="insulation">
+          <option value="55">Сайн дулаалгатай (55 Вт/м²)</option>
+          <option value="80" selected>Дундаж дулаалгатай (80 Вт/м²)</option>
+          <option value="110">Сул дулаалгатай (110 Вт/м²)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Гадаах хүйтний хэм</label>
+        <select id="outdoorTemp">
+          <option value="0.65">Намар/Хавар (-10°C орчим)</option>
+          <option value="0.85">Өвлийн дундаж (-25°C орчим)</option>
+          <option value="1.0" selected>Ид хүйтэн (-35°C ... -40°C)</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="val-row"><label>Өдөр дулаан барих хугацаа</label><span class="val-pill" id="holdHoursVal">15 цаг</span></div>
+        <input type="range" id="holdHours" min="6" max="24" step="1" value="15" />
+      </div>
     </div>
 
-    <script>
-        // Физик тогтмол: 1 литр ус 1°C халахад 1.163 Вт*ц дулаан авна
-        const WATER_SPEC_HEAT = 1.163;
-        // Бодит ашигт үйлийн коэффициент (савны ёроолын дутуу халалт болон дулаан алдагдлыг тооцсон)
-        const REAL_EFFICIENCY = 0.92;
+    <div class="results-grid">
+      <div class="stat">
+        <div class="stat-label">Байшингийн дулаан алдагдал</div>
+        <div class="stat-value" id="heatLossKw">6.4 кВт</div>
+        <div class="stat-sub">Цагт алдах дулааны чадал</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Хуримтлуулах дулаан</div>
+        <div class="stat-value" id="reqEnergyKwh">96.0 кВт·ц</div>
+        <div class="stat-sub" id="holdHoursSub">15 цагийн нөөц</div>
+      </div>
+      <div class="stat highlight">
+        <div class="stat-label">Санал болгох сав (ΔT=40°C)</div>
+        <div class="stat-value" id="recTankLiters">2,065 л</div>
+        <div class="stat-sub">Усны хэм 45°C → 85°C үед</div>
+      </div>
+      <div class="stat warn">
+        <div class="stat-label">Шаардлагатай ТЭН-ийн чадал</div>
+        <div class="stat-value" id="recHeaterKw">17.8 кВт</div>
+        <div class="stat-sub">Шөнийн 9 цагт амжиж халаах</div>
+      </div>
+    </div>
+    <button class="btn-sync" id="syncBtn">Энэ савны хэмжээг доорх тооцоолол руу шилжүүлэх ↓</button>
+  </section>
 
-        // Хэрэглэгчийн сонголтын төлөв
-        const state = {
-            activeTab: 'house', // 'house' эсвэл 'tank'
-            // Таб 1-ийн утгууд
-            houseArea: 100,
-            insulationWm2: 80, // 55 (сайн), 80 (дундаж), 110 (сул)
-            climateFactor: 1.0, // 0.5 (-10°C), 0.75 (-25°C), 1.0 (-40°C)
-            holdHours: 10,
-            // Таб 2-ын утгууд
-            tankVolume: 900,
-            tStart: 45,
-            tEnd: 85,
-            heaterKw: 9,
-            houseLoadKw: 5
-        };
+  <!-- 2-Р ХЭСЭГ -->
+  <section class="card">
+    <div class="card-title"><span class="badge">2</span> Сонгосон савны дулааны нөөц ба халаах хугацаа</div>
+    <div class="grid">
+      <div class="field">
+        <div class="val-row"><label>Савны багтаамж (литр)</label><span class="val-pill" id="tankVolVal">1,000 л</span></div>
+        <input type="range" id="tankVol" min="200" max="4000" step="50" value="1000" />
+      </div>
+      <div class="field">
+        <div class="val-row"><label>Усны эхлэх хэм</label><span class="val-pill" id="tempStartVal">45 °C</span></div>
+        <input type="range" id="tempStart" min="20" max="75" step="1" value="45" />
+      </div>
+      <div class="field">
+        <div class="val-row"><label>Усны эцсийн хэм</label><span class="val-pill" id="tempEndVal">85 °C</span></div>
+        <input type="range" id="tempEnd" min="50" max="95" step="1" value="85" />
+      </div>
+      <div class="field">
+        <div class="val-row"><label>ТЭН / Халаагчийн чадал</label><span class="val-pill" id="heaterKwVal">9.0 кВт</span></div>
+        <input type="range" id="heaterKw" min="2" max="36" step="0.5" value="9" />
+      </div>
+    </div>
 
-        // Таб солих функц
-        function switchTab(tabName) {
-            state.activeTab = tabName;
-            const tabHouseBtn = document.getElementById('tabHouseBtn');
-            const tabTankBtn = document.getElementById('tabTankBtn');
-            const panelHouse = document.getElementById('panelHouse');
-            const panelTank = document.getElementById('panelTank');
+    <div class="results-grid">
+      <div class="stat highlight">
+        <div class="stat-label">Нэг удаа нөөцлөх дулаан</div>
+        <div class="stat-value" id="storedKwh">46.5 кВт·ц</div>
+        <div class="stat-sub" id="deltaSub">Температурын зөрүү ΔT = 40°C</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Бүрэн халаах хугацаа</div>
+        <div class="stat-value" id="chargeTime">5 цаг 10 мин</div>
+        <div class="stat-sub">Шөнийн 9 цагт багтах эсэх</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Байшинг халаах хугацаа</div>
+        <div class="stat-value" id="dischargeTime">7 цаг 16 мин</div>
+        <div class="stat-sub">Дээрх байшингийн алдагдлаар</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Усны тэлэлтийн хэмжээ</div>
+        <div class="stat-value" id="expansionLiters">24 л</div>
+        <div class="stat-sub">Тэлэлтийн сав доод тал нь ~35 л</div>
+      </div>
+    </div>
+  </section>
 
-            if (tabName === 'house') {
-                tabHouseBtn.className = "flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl font-semibold text-sm sm:text-base bg-orange-600 text-white shadow-sm transition-all";
-                tabTankBtn.className = "flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl font-semibold text-sm sm:text-base text-slate-600 hover:bg-slate-100 transition-all";
-                panelHouse.classList.remove('hidden');
-                panelTank.classList.add('hidden');
-            } else {
-                tabTankBtn.className = "flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl font-semibold text-sm sm:text-base bg-orange-600 text-white shadow-sm transition-all";
-                tabHouseBtn.className = "flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl font-semibold text-sm sm:text-base text-slate-600 hover:bg-slate-100 transition-all";
-                panelTank.classList.remove('hidden');
-                panelHouse.classList.add('hidden');
-            }
-            calculateAll();
-        }
+  <!-- 3-Р ХЭСЭГ: МОНГОЛЫН ТАРИФ БА ХӨНГӨЛӨЛТ -->
+  <section class="card">
+    <div class="card-title"><span class="badge">3</span> Зардал ба Эдийн засгийн Ашиг (Монголын шөнийн тариф)</div>
+    <div class="grid">
+      <div class="field">
+        <label>Цахилгааны холболтын төрөл</label>
+        <select id="phaseType">
+          <option value="380" selected>380В (Эхний 3,000 кВт·ц үнэгүй + илүү нь 50%)</option>
+          <option value="220">220В (Эхний 1,500 кВт·ц үнэгүй + илүү нь 50%)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Өдрийн энгийн тариф (₮ / кВт·ц)</label>
+        <input type="number" id="dayTariff" min="100" max="600" step="1" value="285" />
+      </div>
+      <div class="field">
+        <label>Шөнийн суурь тариф (₮ / кВт·ц)</label>
+        <input type="number" id="nightBaseTariff" min="50" max="400" step="1" value="175" />
+      </div>
+      <div class="field">
+        <div class="val-row"><label>Өрхийн бусад шөнийн хэрэглээ</label><span class="val-pill" id="otherNightVal">300 кВт·ц/сар</span></div>
+        <input type="range" id="otherNightKwh" min="0" max="1500" step="50" value="300" />
+      </div>
+      <div class="field">
+        <div class="val-row"><label>Нарны хавтангийн оролцоо</label><span class="val-pill" id="solarShareVal">0 %</span></div>
+        <input type="range" id="solarShare" min="0" max="100" step="5" value="0" />
+      </div>
+      <div class="field">
+        <div class="val-row"><label>Хоногт савыг цэнэглэх тоо</label><span class="val-pill" id="cyclesVal">1.0 удаа</span></div>
+        <input type="range" id="cyclesPerDay" min="0.5" max="2.5" step="0.1" value="1.0" />
+      </div>
+    </div>
 
-        // Таб 1: Талбай сонгох
-        function setHouseArea(area) {
-            state.houseArea = area;
-            document.getElementById('houseAreaInput').value = area;
-            document.getElementById('houseAreaSlider').value = Math.min(area, 400);
-            
-            document.querySelectorAll('.area-preset').forEach(btn => {
-                const val = parseInt(btn.textContent);
-                btn.className = val === area
-                    ? "area-preset px-3 py-1 text-xs font-semibold rounded-lg bg-orange-600 text-white transition"
-                    : "area-preset px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 transition";
-            });
-            calculateAll();
-        }
+    <div class="results-grid">
+      <div class="stat">
+        <div class="stat-label">Сарын нийт шөнийн хэрэглээ</div>
+        <div class="stat-value" id="totalNightMonthly">1,695 кВт·ц</div>
+        <div class="stat-sub" id="freeLimitSub">Үнэгүй лимит: 3,000 кВт·ц</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Сарын халаалтын төлбөр</div>
+        <div class="stat-value" id="monthlyTankCost">0 ₮</div>
+        <div class="stat-sub" id="paidKwhSub">Төлбөртэй хэсэг: 0 кВт·ц (50%)</div>
+      </div>
+      <div class="stat profit">
+        <div class="stat-label">Сарын цэвэр хэмнэлт (Ашиг)</div>
+        <div class="stat-value" id="monthlyProfit">397,575 ₮</div>
+        <div class="stat-sub">Өдрийн энгийн тарифаар халаасантай харьцуулахад</div>
+      </div>
+      <div class="stat profit">
+        <div class="stat-label">Халаалтын улирлын ашиг (7 сар)</div>
+        <div class="stat-value" id="seasonProfit">2,783,025 ₮</div>
+        <div class="stat-sub">10-р сараас 4-р сар дуустал</div>
+      </div>
+    </div>
 
-        // Таб 1: Дулаалга сонгох
-        function setInsulation(level) {
-            const map = { good: 55, medium: 80, poor: 110 };
-            state.insulationWm2 = map[level];
+    <div class="bar-wrap">
+      <div class="bar-row">
+        <div class="bar-head">
+          <span>Хэрэв өдрийн энгийн тарифаар халаасан бол (сард)</span>
+          <span id="dayCostLabel">397,575 ₮</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" id="dayBar" style="width:100%; background:#ef4444;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head">
+          <span>Дулаан хуримтлуулагч + Шөнийн хөнгөлөлтөөр (сард)</span>
+          <span id="nightCostLabel">0 ₮</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" id="nightBar" style="width:0%; background:#15803d;"></div></div>
+      </div>
+    </div>
 
-            ['insGood', 'insMedium', 'insPoor'].forEach(id => {
-                document.getElementById(id).className = "ins-card text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-orange-300 transition-all";
-            });
-            const activeId = level === 'good' ? 'insGood' : level === 'medium' ? 'insMedium' : 'insPoor';
-            document.getElementById(activeId).className = "ins-card text-left p-3.5 rounded-xl border-2 border-orange-500 bg-orange-50/50 transition-all";
-            calculateAll();
-        }
+    <div class="note" id="limitExplanation">
+      Тооцооллын тайлбар: Таны 380В холболтын сарын 3,000 кВт·ц үнэгүй лимитэд багтаж байгаа тул халаалтын зардал 0 ₮ гарч байна.
+    </div>
+  </section>
 
-        // Таб 1: Улирал / хүйтний хэм сонгох
-        function setClimate(factor) {
-            state.climateFactor = factor;
-            ['climMild', 'climAvg', 'climCold'].forEach(id => {
-                document.getElementById(id).className = "clim-btn p-3 rounded-xl border-2 border-slate-200 text-center hover:border-orange-300 transition";
-            });
-            const activeId = factor === 0.5 ? 'climMild' : factor === 0.75 ? 'climAvg' : 'climCold';
-            document.getElementById(activeId).className = "clim-btn p-3 rounded-xl border-2 border-orange-500 bg-orange-50/60 text-center transition";
-            calculateAll();
-        }
+  <footer>
+    Тооцоолол нь 21:00–06:00 цагийн шөнийн тарифын хөнгөлөлтийн журам болон усны хувийн дулаан багтаамжид (1.163 Вт·ц/л·°C) үндэслэв.
+  </footer>
+</div>
 
-        // Таб 2: Савны литр сонгох
-        function setTankVol(liters) {
-            state.tankVolume = liters;
-            document.getElementById('tankVolInput').value = liters;
-            document.getElementById('tankVolSlider').value = Math.min(liters, 2500);
-            document.querySelectorAll('.vol-preset').forEach(btn => {
-                const val = parseInt(btn.textContent);
-                btn.className = val === liters
-                    ? "vol-preset px-2.5 py-1 text-xs font-semibold rounded-lg bg-orange-600 text-white transition"
-                    : "vol-preset px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 transition";
-            });
-            calculateAll();
-        }
+<script>
+  const els = {
+    area: document.getElementById('area'),
+    insulation: document.getElementById('insulation'),
+    outdoorTemp: document.getElementById('outdoorTemp'),
+    holdHours: document.getElementById('holdHours'),
+    tankVol: document.getElementById('tankVol'),
+    tempStart: document.getElementById('tempStart'),
+    tempEnd: document.getElementById('tempEnd'),
+    heaterKw: document.getElementById('heaterKw'),
+    phaseType: document.getElementById('phaseType'),
+    dayTariff: document.getElementById('dayTariff'),
+    nightBaseTariff: document.getElementById('nightBaseTariff'),
+    otherNightKwh: document.getElementById('otherNightKwh'),
+    solarShare: document.getElementById('solarShare'),
+    cyclesPerDay: document.getElementById('cyclesPerDay'),
+    syncBtn: document.getElementById('syncBtn')
+  };
 
-        // Цагийг "X цаг Y мин" болгох
-        function formatTimeMn(hours) {
-            if (!isFinite(hours) || hours <= 0) return "0 мин";
-            if (hours > 200) return "200+ цаг";
-            const totalMin = Math.round(hours * 60);
-            const h = Math.floor(totalMin / 60);
-            const m = totalMin % 60;
-            if (h === 0) return `${m} мин`;
-            if (m === 0) return `${h} цаг`;
-            return `${h} цаг ${m} мин`;
-        }
+  let lastRecTank = 2000;
+  let lastRecHeater = 18;
 
-        // Бүх тооцоог хийх үндсэн функц
-        function calculateAll() {
-            const deltaT = Math.max(5, state.tEnd - state.tStart);
-            document.getElementById('deltaDisplay').textContent = deltaT;
-            document.getElementById('tStartLabel').textContent = state.tStart;
-            document.getElementById('tEndLabel').textContent = state.tEnd;
+  function fmtNum(n) {
+    return Math.round(n).toLocaleString('en-US');
+  }
 
-            // 1 литр усанд хуримтлагдах цэвэр дулаан (кВт*ц) - Дельта 40°C үед 0.0465 кВт*ц
-            const kwhPerLiterGross = (WATER_SPEC_HEAT * deltaT) / 1000;
-            const kwhPerLiterNet = kwhPerLiterGross * REAL_EFFICIENCY;
+  function fmtHours(h) {
+    if (!isFinite(h) || h <= 0) return '0 мин';
+    const hrs = Math.floor(h);
+    const mins = Math.round((h - hrs) * 60);
+    if (hrs === 0) return `${mins} мин`;
+    if (mins === 0) return `${hrs} цаг`;
+    return `${hrs} цаг ${mins} мин`;
+  }
 
-            if (state.activeTab === 'house') {
-                // --- ТАБ 1: БАЙШИНГААР БОДОХ ---
-                // Байшингийн цагт алдах дулаан (кВт)
-                const houseLossKw = (state.houseArea * state.insulationWm2 * state.climateFactor) / 1000;
-                // Хүссэн цаг дулаанаа барихад шаардагдах нийт энерги (кВт*ц)
-                const requiredNetKwh = houseLossKw * state.holdHours;
-                // Дельта 40°C (45°C -> 85°C) стандарт горимоор савны хэмжээг бодох
-                const stdKwhPerLiterNet = ((WATER_SPEC_HEAT * 40) / 1000) * REAL_EFFICIENCY; // ~0.0428 кВт*ц/л
-                const rawLiters = requiredNetKwh / stdKwhPerLiterNet;
-                // 50 литрээр тоймлох
-                const recommendedLiters = Math.max(200, Math.ceil(rawLiters / 50) * 50);
+  function calculate() {
+    // 1. Байшингийн тооцоо
+    const area = parseFloat(els.area.value);
+    const ins = parseFloat(els.insulation.value);
+    const tempFactor = parseFloat(els.outdoorTemp.value);
+    const holdHours = parseFloat(els.holdHours.value);
 
-                // Шөнийн 9 цагийн (21:00 - 06:00) хөнгөлөлттэй хугацаанд байшингаа халаах + саваа дүүргэх чадал
-                const nightHours = 9;
-                const powerToChargeTank = (requiredNetKwh / REAL_EFFICIENCY) / nightHours;
-                const totalRecommendedHeaterKw = Math.ceil(houseLossKw + powerToChargeTank);
-                const minHeaterKw = Math.ceil(houseLossKw * 1.2);
+    document.getElementById('areaVal').textContent = `${area} м²`;
+    document.getElementById('holdHoursVal').textContent = `${holdHours} цаг`;
 
-                // Дэлгэц дээр харуулах
-                document.getElementById('mainResultSubtitle').textContent = "Таны байшинд тохирох усны савны хэмжээ";
-                document.getElementById('mainResultBig').textContent = recommendedLiters.toLocaleString('en-US');
-                document.getElementById('mainResultUnit').textContent = "литр";
+    const heatLossKw = (area * ins * tempFactor) / 1000;
+    const reqEnergyKwh = heatLossKw * holdHours;
+    // ΔT = 40°C үед 1 литр ус 0.04652 кВт·ц дулаан хадгална
+    const recTankLiters = Math.ceil((reqEnergyKwh / 0.04652) / 50) * 50;
+    // Шөнийн 9 цагт савыг халаах + тухайн шөнийн байшингийн дулаан алдагдлыг нөхөх
+    const recHeaterKw = Math.max(3, Math.ceil(((reqEnergyKwh / 9) + heatLossKw) * 2) / 2);
 
-                let tankAdvice = `Стандарт 45°C → 85°C (Дельта 40°C) халаахад ${state.holdHours} цаг дулаанаа барина.`;
-                if (recommendedLiters > 1500) {
-                    const halfVol = Math.round(recommendedLiters / 2 / 50) * 50;
-                    tankAdvice += ` Том сав оруулахад хүндрэлтэй бол ${halfVol} л сав 2 ширхэгийг холбож болно.`;
-                }
-                document.getElementById('mainResultNote').textContent = tankAdvice;
+    lastRecTank = Math.min(4000, Math.max(200, recTankLiters));
+    lastRecHeater = Math.min(36, Math.max(2, recHeaterKw));
 
-                // Баруун доод үзүүлэлтүүд
-                document.getElementById('resHouseLossKw').textContent = houseLossKw.toFixed(1);
-                document.getElementById('resStoredKwh').textContent = requiredNetKwh.toFixed(1);
-                document.getElementById('resHeaterLabel').textContent = "Санал болгох ТЭН / Зуух:";
-                document.getElementById('resHeaterValue').textContent = `${totalRecommendedHeaterKw} кВт`;
-                document.getElementById('resHeaterHint').textContent = `Шөнийн 9 цагт саваа дүүргэхэд ${totalRecommendedHeaterKw} кВт (Хамгийн багадаа ${minHeaterKw} кВт)`;
-                document.getElementById('resExpansion').textContent = Math.round(recommendedLiters * 0.025);
+    document.getElementById('heatLossKw').textContent = `${heatLossKw.toFixed(1)} кВт`;
+    document.getElementById('reqEnergyKwh').textContent = `${reqEnergyKwh.toFixed(1)} кВт·ц`;
+    document.getElementById('holdHoursSub').textContent = `${holdHours} цагийн нөөц`;
+    document.getElementById('recTankLiters').textContent = `${fmtNum(recTankLiters)} л`;
+    document.getElementById('recHeaterKw').textContent = `${recHeaterKw.toFixed(1)} кВт`;
 
-                // Савны дүрслэл шинэчлэх
-                document.getElementById('visTopTemp').textContent = "85°C";
-                document.getElementById('visBotTemp').textContent = "45°C";
-                document.getElementById('visTankLiters').textContent = `${recommendedLiters} л`;
-                document.getElementById('visualWater').style.height = "92%";
+    // 2. Савны тооцоо
+    const tankVol = parseFloat(els.tankVol.value);
+    let tempStart = parseFloat(els.tempStart.value);
+    let tempEnd = parseFloat(els.tempEnd.value);
+    if (tempEnd <= tempStart) {
+      tempEnd = tempStart + 5;
+      els.tempEnd.value = tempEnd;
+    }
+    const heaterKw = parseFloat(els.heaterKw.value);
+    const deltaT = tempEnd - tempStart;
 
-                updateReferenceTable(recommendedLiters);
+    document.getElementById('tankVolVal').textContent = `${fmtNum(tankVol)} л`;
+    document.getElementById('tempStartVal').textContent = `${tempStart} °C`;
+    document.getElementById('tempEndVal').textContent = `${tempEnd} °C`;
+    document.getElementById('heaterKwVal').textContent = `${heaterKw.toFixed(1)} кВт`;
 
-            } else {
-                // --- ТАБ 2: САВНЫ ЛИТРЭЭР БОДОХ ---
-                const grossKwh = state.tankVolume * kwhPerLiterGross;
-                const netKwh = state.tankVolume * kwhPerLiterNet;
-                const chargeHours = state.heaterKw > 0 ? (grossKwh / state.heaterKw) : 0;
-                const holdHours = state.houseLoadKw > 0 ? (netKwh / state.houseLoadKw) : 0;
-                const expansionLiters = Math.round(state.tankVolume * (0.00062 * deltaT));
+    const storedKwh = tankVol * 0.001163 * deltaT;
+    const chargeHours = storedKwh / heaterKw;
+    const dischargeHours = storedKwh / heatLossKw;
+    const expansionLiters = tankVol * (deltaT * 0.0006);
 
-                document.getElementById('mainResultSubtitle').textContent = `${state.tankVolume} л савны барих хугацаа (Дельта ${deltaT}°C)`;
-                document.getElementById('mainResultBig').textContent = formatTimeMn(holdHours);
-                document.getElementById('mainResultUnit').textContent = "";
-                document.getElementById('mainResultNote').textContent = `Саванд бодитоор ${netKwh.toFixed(1)} кВт·ц (Нийт ${grossKwh.toFixed(1)} кВт·ц / ${(grossKwh * 3.6).toFixed(0)} МДж) дулаан хуримтлагдана.`;
+    document.getElementById('storedKwh').textContent = `${storedKwh.toFixed(1)} кВт·ц`;
+    document.getElementById('deltaSub').textContent = `Температурын зөрүү ΔT = ${deltaT}°C`;
+    document.getElementById('chargeTime').textContent = fmtHours(chargeHours);
+    document.getElementById('dischargeTime').textContent = fmtHours(dischargeHours);
+    document.getElementById('expansionLiters').textContent = `${Math.round(expansionLiters)} л`;
 
-                document.getElementById('resHouseLossKw').textContent = state.houseLoadKw.toFixed(1);
-                document.getElementById('resStoredKwh').textContent = `${netKwh.toFixed(1)} (${grossKwh.toFixed(1)})`;
-                document.getElementById('resHeaterLabel').textContent = "Савыг бүрэн халаах хугацаа:";
-                document.getElementById('resHeaterValue').textContent = formatTimeMn(chargeHours);
-                document.getElementById('resHeaterHint').textContent = `${state.heaterKw} кВт чадалтай халаагчаар ${state.tStart}°C-аас ${state.tEnd}°C хүртэл`;
-                document.getElementById('resExpansion').textContent = expansionLiters;
+    // 3. Зардал ба Монголын шөнийн хөнгөлөлтийн тооцоо
+    const phase = els.phaseType.value; // "380" эсвэл "220"
+    const freeLimit = phase === '380' ? 3000 : 1500;
+    const dayTariff = Math.max(0, parseFloat(els.dayTariff.value) || 0);
+    const nightBaseTariff = Math.max(0, parseFloat(els.nightBaseTariff.value) || 0);
+    const night50Tariff = nightBaseTariff * 0.5;
+    const otherNightKwh = parseFloat(els.otherNightKwh.value);
+    const solarShare = parseFloat(els.solarShare.value) / 100;
+    const cyclesPerDay = parseFloat(els.cyclesPerDay.value);
 
-                // Савны дүрслэл шинэчлэх
-                document.getElementById('visTopTemp').textContent = `${state.tEnd}°C`;
-                document.getElementById('visBotTemp').textContent = `${state.tStart}°C`;
-                document.getElementById('visTankLiters').textContent = `${state.tankVolume} л`;
-                document.getElementById('visualWater').style.height = "92%";
+    document.getElementById('otherNightVal').textContent = `${fmtNum(otherNightKwh)} кВт·ц/сар`;
+    document.getElementById('solarShareVal').textContent = `${Math.round(solarShare * 100)} %`;
+    document.getElementById('cyclesVal').textContent = `${cyclesPerDay.toFixed(1)} удаа`;
 
-                updateReferenceTable(state.tankVolume);
-            }
-        }
+    // Савны сүлжээнээс авах сарын эрчим хүч (нарны оролцоог хассан)
+    const monthlyTankGridKwh = storedKwh * cyclesPerDay * 30 * (1 - solarShare);
+    const totalNightMonthly = monthlyTankGridKwh + otherNightKwh;
 
-        // Түгээмэл савнуудын харьцуулах хүснэгт шинэчлэх
-        function updateReferenceTable(highlightLiters) {
-            const presets = [
-                { vol: 300, house: "30–45 м²", kw: "6 кВт" },
-                { vol: 500, house: "50–70 м²", kw: "9 кВт" },
-                { vol: 800, house: "70–90 м²", kw: "12–15 кВт" },
-                { vol: 900, house: "80–100 м²", kw: "15 кВт" },
-                { vol: 1000, house: "90–120 м²", kw: "15–18 кВт" },
-                { vol: 1500, house: "130–170 м²", kw: "24 кВт" }
-            ];
+    // Өрхийн бусад хэрэглээ эхлээд үнэгүй лимитээс хасагдана гэж үзвэл саванд үлдэх үнэгүй лимит:
+    const remainingFreeForTank = Math.max(0, freeLimit - otherNightKwh);
+    const tankPaidKwh = Math.max(0, monthlyTankGridKwh - remainingFreeForTank);
+    const monthlyTankCost = tankPaidKwh * night50Tariff;
 
-            const tbody = document.getElementById('refTableBody');
-            tbody.innerHTML = '';
+    // Хэрэв савгүйгээр өдрийн энгийн тарифаар ижил хэмжээний дулаан авсан бол гарах зардал
+    const monthlyDayEquivalentCost = (storedKwh * cyclesPerDay * 30) * dayTariff;
+    const monthlyProfit = Math.max(0, monthlyDayEquivalentCost - monthlyTankCost);
+    const seasonProfit = monthlyProfit * 7;
 
-            presets.forEach(item => {
-                // Дельта 40°C үед 1 литр = 0.0465 кВт*ц (цэвэр ашигтай ~0.0428)
-                const totalKwh = (item.vol * 0.0465).toFixed(1);
-                const isSelected = Math.abs(item.vol - highlightLiters) <= 50;
+    document.getElementById('totalNightMonthly').textContent = `${fmtNum(totalNightMonthly)} кВт·ц`;
+    document.getElementById('freeLimitSub').textContent = `Үнэгүй лимит: ${fmtNum(freeLimit)} кВт·ц (${phase}В)`;
+    document.getElementById('monthlyTankCost').textContent = `${fmtNum(monthlyTankCost)} ₮`;
+    document.getElementById('paidKwhSub').textContent =
+      tankPaidKwh > 0
+        ? `Лимит давсан: ${fmtNum(tankPaidKwh)} кВт·ц × ${night50Tariff.toFixed(1)} ₮`
+        : `Лимит дотор багтсан (0 ₮)`;
 
-                const tr = document.createElement('tr');
-                tr.className = isSelected
-                    ? "bg-orange-50 text-orange-900 font-bold cursor-pointer"
-                    : "hover:bg-slate-50 text-slate-700 cursor-pointer transition-colors";
+    document.getElementById('monthlyProfit').textContent = `${fmtNum(monthlyProfit)} ₮`;
+    document.getElementById('seasonProfit').textContent = `${fmtNum(seasonProfit)} ₮`;
 
-                tr.onclick = () => {
-                    switchTab('tank');
-                    setTankVol(item.vol);
-                };
+    document.getElementById('dayCostLabel').textContent = `${fmtNum(monthlyDayEquivalentCost)} ₮`;
+    document.getElementById('nightCostLabel').textContent = `${fmtNum(monthlyTankCost)} ₮`;
 
-                tr.innerHTML = `
-                    <td class="py-2.5 px-3">${item.vol} литр</td>
-                    <td class="py-2.5 px-3">${item.house}</td>
-                    <td class="py-2.5 px-3 text-orange-600 font-semibold">${totalKwh} кВт·ц</td>
-                    <td class="py-2.5 px-3 text-right">${item.kw}</td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
+    const nightPct = monthlyDayEquivalentCost > 0
+      ? Math.min(100, (monthlyTankCost / monthlyDayEquivalentCost) * 100)
+      : 0;
+    document.getElementById('nightBar').style.width = `${nightPct}%`;
 
-        // Үр дүнг хуулах
-        function copyResultText() {
-            const title = document.getElementById('mainResultSubtitle').textContent;
-            const bigVal = document.getElementById('mainResultBig').textContent;
-            const unit = document.getElementById('mainResultUnit').textContent;
-            const note = document.getElementById('mainResultNote').textContent;
-            const loss = document.getElementById('resHouseLossKw').textContent;
-            const stored = document.getElementById('resStoredKwh').textContent;
-            const heater = document.getElementById('resHeaterValue').textContent;
+    const expEl = document.getElementById('limitExplanation');
+    if (tankPaidKwh === 0) {
+      expEl.textContent = `Тайлбар: Таны ${phase}В холболтын сарын ${fmtNum(freeLimit)} кВт·ц үнэгүй лимитэд өрхийн хэрэглээ (${fmtNum(otherNightKwh)} кВт·ц) болон дулаан хуримтлуулагч (${fmtNum(monthlyTankGridKwh)} кВт·ц) бүрэн багтаж байгаа тул халаалтын цахилгааны төлбөр 0 ₮ гарч байна.`;
+    } else {
+      expEl.textContent = `Тайлбар: Нийт шөнийн хэрэглээ ${fmtNum(freeLimit)} кВт·ц үнэгүй лимитээс давсан тул савны халаалтын ${fmtNum(tankPaidKwh)} кВт·ц хэрэглээг шөнийн 50% хөнгөлөлттэй буюу ${night50Tariff.toFixed(1)} ₮/кВт·ц тарифаар тооцов.`;
+    }
+  }
 
-            const summary = [
-                `🔥 Усан Дулаан Хуримтлуулагчийн Тооцоо:`,
-                `• ${title}: ${bigVal} ${unit}`,
-                `• ${note}`,
-                `• Байшингийн дулаан алдагдал: ${loss} кВт/цаг`,
-                `• Хуримтлагдах дулаан: ${stored} кВт·ц`,
-                `• Халаагч / Хугацаа: ${heater}`
-            ].join('\n');
+  Object.values(els).forEach(el => {
+    if (el && el.tagName !== 'BUTTON') {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
 
-            const el = document.createElement('textarea');
-            el.value = summary;
-            el.style.position = 'fixed';
-            el.style.opacity = '0';
-            document.body.appendChild(el);
-            el.select();
-            try {
-                document.execCommand('copy');
-                const toast = document.getElementById('toastBox');
-                toast.classList.remove('translate-y-20', 'opacity-0');
-                setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2500);
-            } catch (e) {}
-            document.body.removeChild(el);
-        }
+  els.syncBtn.addEventListener('click', () => {
+    els.tankVol.value = lastRecTank;
+    els.heaterKw.value = lastRecHeater;
+    calculate();
+    els.tankVol.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
 
-        // Оролтуудыг холбох
-        function initListeners() {
-            // Таб 1 оролтууд
-            document.getElementById('houseAreaSlider').addEventListener('input', (e) => {
-                setHouseArea(parseInt(e.target.value) || 20);
-            });
-            document.getElementById('houseAreaInput').addEventListener('input', (e) => {
-                const val = Math.max(10, parseInt(e.target.value) || 10);
-                state.houseArea = val;
-                document.getElementById('houseAreaSlider').value = Math.min(val, 400);
-                calculateAll();
-            });
-            document.getElementById('holdHoursSlider').addEventListener('input', (e) => {
-                state.holdHours = parseInt(e.target.value) || 4;
-                document.getElementById('holdHoursInput').value = state.holdHours;
-                calculateAll();
-            });
-            document.getElementById('holdHoursInput').addEventListener('input', (e) => {
-                state.holdHours = Math.max(1, Math.min(48, parseInt(e.target.value) || 1));
-                document.getElementById('holdHoursSlider').value = Math.min(state.holdHours, 24);
-                calculateAll();
-            });
-
-            // Таб 2 оролтууд
-            document.getElementById('tankVolSlider').addEventListener('input', (e) => {
-                setTankVol(parseInt(e.target.value) || 200);
-            });
-            document.getElementById('tankVolInput').addEventListener('input', (e) => {
-                const val = Math.max(50, parseInt(e.target.value) || 50);
-                state.tankVolume = val;
-                document.getElementById('tankVolSlider').value = Math.min(val, 2500);
-                calculateAll();
-            });
-
-            document.getElementById('tStartSlider').addEventListener('input', (e) => {
-                state.tStart = parseInt(e.target.value);
-                if (state.tStart >= state.tEnd - 5) {
-                    state.tEnd = Math.min(95, state.tStart + 10);
-                    document.getElementById('tEndSlider').value = state.tEnd;
-                }
-                calculateAll();
-            });
-            document.getElementById('tEndSlider').addEventListener('input', (e) => {
-                state.tEnd = parseInt(e.target.value);
-                if (state.tEnd <= state.tStart + 5) {
-                    state.tStart = Math.max(20, state.tEnd - 10);
-                    document.getElementById('tStartSlider').value = state.tStart;
-                }
-                calculateAll();
-            });
-
-            document.getElementById('heaterKwSlider').addEventListener('input', (e) => {
-                state.heaterKw = parseFloat(e.target.value);
-                document.getElementById('heaterKwInput').value = state.heaterKw;
-                calculateAll();
-            });
-            document.getElementById('heaterKwInput').addEventListener('input', (e) => {
-                state.heaterKw = Math.max(0.5, parseFloat(e.target.value) || 0.5);
-                document.getElementById('heaterKwSlider').value = Math.min(state.heaterKw, 36);
-                calculateAll();
-            });
-
-            document.getElementById('houseLoadKwSlider').addEventListener('input', (e) => {
-                state.houseLoadKw = parseFloat(e.target.value);
-                document.getElementById('houseLoadKwInput').value = state.houseLoadKw;
-                calculateAll();
-            });
-            document.getElementById('houseLoadKwInput').addEventListener('input', (e) => {
-                state.houseLoadKw = Math.max(0.5, parseFloat(e.target.value) || 0.5);
-                document.getElementById('houseLoadKwSlider').value = Math.min(state.houseLoadKw, 25);
-                calculateAll();
-            });
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            initListeners();
-            calculateAll();
-        });
-    </script>
+  calculate();
+</script>
 </body>
 </html>
