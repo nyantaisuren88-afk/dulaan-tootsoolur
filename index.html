@@ -6,38 +6,62 @@
   <title>Усан дулаан хуримтлуулагч ба Халаалтын тооцоолуур</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
       --primary: #0f766e;
+      --primary-dark: #115e59;
       --primary-light: #ccfbf1;
       --accent: #d97706;
       --accent-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
       --green: #15803d;
       --green-light: #dcfce7;
       --border: #e2e8f0;
       --radius: 14px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 16px;
+      padding: 14px;
     }
-    .container { max-width: 820px; margin: 0 auto; }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
     header {
-      background: linear-gradient(135deg, #0f766e, #115e59);
-      color: #fff;
-      padding: 22px 20px;
+      background: linear-gradient(135deg, #0f766e, #0f172a);
+      color: #ffffff;
+      padding: 24px 20px;
       border-radius: var(--radius);
       margin-bottom: 18px;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.18);
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.18);
     }
-    header h1 { font-size: 1.35rem; margin-bottom: 6px; }
-    header p { font-size: 0.9rem; opacity: 0.92; }
+
+    header h1 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
 
     .card {
       background: var(--card);
@@ -45,503 +69,865 @@
       border-radius: var(--radius);
       padding: 18px;
       margin-bottom: 18px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
+
     .card-title {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       color: #0f172a;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
+      padding-bottom: 12px;
     }
+
     .badge {
       background: var(--primary);
-      color: #fff;
-      font-size: 0.78rem;
-      padding: 2px 8px;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      min-width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 99px;
+      padding: 0 8px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
     }
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    label { font-size: 0.86rem; font-weight: 600; color: #334155; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
     .val-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.85rem;
+      gap: 8px;
     }
+
     .val-pill {
       background: #f1f5f9;
-      padding: 2px 8px;
-      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      padding: 2px 9px;
+      border-radius: 7px;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--primary);
+      white-space: nowrap;
     }
+
     input[type="range"] {
       width: 100%;
+      height: 6px;
       accent-color: var(--primary);
       cursor: pointer;
     }
-    input[type="number"], select {
+
+    input[type="number"],
+    select {
       width: 100%;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      background: #fff;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      background-color: #ffffff;
       color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    input[type="number"]:focus, select:focus {
+
+    input[type="number"]:focus,
+    select:focus {
       outline: none;
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
 
     .results-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 12px;
-      margin-top: 16px;
+      margin-top: 18px;
     }
+
     .stat {
       background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: 11px;
+      padding: 13px;
     }
+
     .stat.highlight {
       background: var(--primary-light);
       border-color: #99f6e4;
     }
+
     .stat.profit {
       background: var(--green-light);
       border-color: #86efac;
     }
+
     .stat.warn {
       background: var(--accent-light);
       border-color: #fde68a;
     }
-    .stat-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-    .stat-value { font-size: 1.25rem; font-weight: 800; color: #0f172a; }
-    .stat.highlight .stat-value { color: #0f766e; }
-    .stat.profit .stat-value { color: #15803d; }
-    .stat-sub { font-size: 0.75rem; color: #475569; margin-top: 3px; }
 
-    .btn-sync {
-      margin-top: 14px;
-      width: 100%;
-      padding: 11px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 9px;
-      font-size: 0.92rem;
+    .stat-label {
+      font-size: 0.78rem;
       font-weight: 600;
-      cursor: pointer;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
-    .btn-sync:hover { background: #115e59; }
 
-    .bar-wrap {
+    .stat-value {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .stat.highlight .stat-value {
+      color: #0f766e;
+    }
+
+    .stat.profit .stat-value {
+      color: #15803d;
+    }
+
+    .stat-sub {
+      font-size: 0.76rem;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
       margin-top: 16px;
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    /* Харьцуулалтын хайрцаг (2-р хэсэг) */
+    .comparison-box {
+      margin-top: 18px;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1.5px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .comparison-box.shortage {
+      background: #fffbeb;
+      border-color: #f59e0b;
+    }
+
+    .comparison-box.severe-shortage {
+      background: var(--danger-light);
+      border-color: #ef4444;
+    }
+
+    .comparison-box.sufficient {
+      background: var(--green-light);
+      border-color: #22c55e;
+    }
+
+    .comp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .comp-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .comparison-box.shortage .comp-title {
+      color: #b45309;
+    }
+
+    .comparison-box.severe-shortage .comp-title {
+      color: #b91c1c;
+    }
+
+    .comparison-box.sufficient .comp-title {
+      color: #15803d;
+    }
+
+    .comp-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .comparison-box.shortage .comp-badge {
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+
+    .comparison-box.severe-shortage .comp-badge {
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+
+    .comparison-box.sufficient .comp-badge {
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    .comp-desc {
+      font-size: 0.88rem;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: rgba(15, 23, 42, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+
+    .btn-quick-match {
+      margin-top: 12px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #0f172a;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-quick-match:hover {
+      background: #334155;
+    }
+
+    .btn-quick-match.hidden {
+      display: none;
+    }
+
+    /* Зардлын харьцуулалтын график (3-р хэсэг) */
+    .bar-wrap {
+      margin-top: 18px;
       background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 14px;
     }
-    .bar-row { margin-bottom: 10px; }
-    .bar-row:last-child { margin-bottom: 0; }
+
+    .bar-row {
+      margin-bottom: 12px;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
     .bar-head {
       display: flex;
       justify-content: space-between;
+      gap: 8px;
       font-size: 0.84rem;
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
+
     .bar-bg {
       height: 12px;
       background: #e2e8f0;
       border-radius: 99px;
       overflow: hidden;
     }
+
     .bar-fill {
       height: 100%;
       border-radius: 99px;
       transition: width 0.3s ease;
     }
+
     .note {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 12px;
+      font-size: 0.84rem;
+      color: #334155;
+      margin-top: 14px;
       background: #f8fafc;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border-left: 3px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 9px;
+      border-left: 4px solid var(--primary);
     }
+
     footer {
       text-align: center;
       font-size: 0.78rem;
       color: var(--muted);
-      padding: 10px 0 24px;
+      padding: 8px 0 24px;
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 1.2rem;
+      }
+      .stat-value {
+        font-size: 1.12rem;
+      }
     }
   </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <h1>Усан дулаан хуримтлуулагч ба Халаалтын тооцоолуур</h1>
-    <p>Байшингийн дулаан алдагдал, савны багтаамж болон Монголын шөнийн тарифын хөнгөлөлтийн (220В / 380В) бодит хэмнэлтийг тооцоолох хөтөч</p>
-  </header>
+  <div class="container">
+    <header>
+      <h1>Усан дулаан хуримтлуулагч ба Халаалтын тооцоолуур</h1>
+      <p>Байшингийн дулаан алдагдал, савны багтаамж болон Монголын шөнийн тарифын хөнгөлөлтийн (220В / 380В) бодит хэмнэлтийг тооцоолох хөтөч</p>
+    </header>
 
-  <!-- 1-Р ХЭСЭГ -->
-  <section class="card">
-    <div class="card-title"><span class="badge">1</span> Байшингийн хэмжээгээр сав ба ТЭН сонгох</div>
-    <div class="grid">
-      <div class="field">
-        <div class="val-row"><label>Байшингийн талбай</label><span class="val-pill" id="areaVal">80 м²</span></div>
-        <input type="range" id="area" min="20" max="300" step="5" value="80" />
+    <!-- 1-Р ХЭСЭГ: БАЙШИНГИЙН ХЭМЖЭЭГЭЭР САВ БА ТЭН СОНГОХ -->
+    <section class="card">
+      <div class="card-title">
+        <span class="badge">1</span>
+        <span>Байшингийн хэмжээгээр сав ба ТЭН сонгох</span>
       </div>
-      <div class="field">
-        <label>Дулаалгын чанар</label>
-        <select id="insulation">
-          <option value="55">Сайн дулаалгатай (55 Вт/м²)</option>
-          <option value="80" selected>Дундаж дулаалгатай (80 Вт/м²)</option>
-          <option value="110">Сул дулаалгатай (110 Вт/м²)</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Гадаах хүйтний хэм</label>
-        <select id="outdoorTemp">
-          <option value="0.65">Намар/Хавар (-10°C орчим)</option>
-          <option value="0.85">Өвлийн дундаж (-25°C орчим)</option>
-          <option value="1.0" selected>Ид хүйтэн (-35°C ... -40°C)</option>
-        </select>
-      </div>
-      <div class="field">
-        <div class="val-row"><label>Өдөр дулаан барих хугацаа</label><span class="val-pill" id="holdHoursVal">15 цаг</span></div>
-        <input type="range" id="holdHours" min="6" max="24" step="1" value="15" />
-      </div>
-    </div>
 
-    <div class="results-grid">
-      <div class="stat">
-        <div class="stat-label">Байшингийн дулаан алдагдал</div>
-        <div class="stat-value" id="heatLossKw">6.4 кВт</div>
-        <div class="stat-sub">Цагт алдах дулааны чадал</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Хуримтлуулах дулаан</div>
-        <div class="stat-value" id="reqEnergyKwh">96.0 кВт·ц</div>
-        <div class="stat-sub" id="holdHoursSub">15 цагийн нөөц</div>
-      </div>
-      <div class="stat highlight">
-        <div class="stat-label">Санал болгох сав (ΔT=40°C)</div>
-        <div class="stat-value" id="recTankLiters">2,065 л</div>
-        <div class="stat-sub">Усны хэм 45°C → 85°C үед</div>
-      </div>
-      <div class="stat warn">
-        <div class="stat-label">Шаардлагатай ТЭН-ийн чадал</div>
-        <div class="stat-value" id="recHeaterKw">17.8 кВт</div>
-        <div class="stat-sub">Шөнийн 9 цагт амжиж халаах</div>
-      </div>
-    </div>
-    <button class="btn-sync" id="syncBtn">Энэ савны хэмжээг доорх тооцоолол руу шилжүүлэх ↓</button>
-  </section>
-
-  <!-- 2-Р ХЭСЭГ -->
-  <section class="card">
-    <div class="card-title"><span class="badge">2</span> Сонгосон савны дулааны нөөц ба халаах хугацаа</div>
-    <div class="grid">
-      <div class="field">
-        <div class="val-row"><label>Савны багтаамж (литр)</label><span class="val-pill" id="tankVolVal">1,000 л</span></div>
-        <input type="range" id="tankVol" min="200" max="4000" step="50" value="1000" />
-      </div>
-      <div class="field">
-        <div class="val-row"><label>Усны эхлэх хэм</label><span class="val-pill" id="tempStartVal">45 °C</span></div>
-        <input type="range" id="tempStart" min="20" max="75" step="1" value="45" />
-      </div>
-      <div class="field">
-        <div class="val-row"><label>Усны эцсийн хэм</label><span class="val-pill" id="tempEndVal">85 °C</span></div>
-        <input type="range" id="tempEnd" min="50" max="95" step="1" value="85" />
-      </div>
-      <div class="field">
-        <div class="val-row"><label>ТЭН / Халаагчийн чадал</label><span class="val-pill" id="heaterKwVal">9.0 кВт</span></div>
-        <input type="range" id="heaterKw" min="2" max="36" step="0.5" value="9" />
-      </div>
-    </div>
-
-    <div class="results-grid">
-      <div class="stat highlight">
-        <div class="stat-label">Нэг удаа нөөцлөх дулаан</div>
-        <div class="stat-value" id="storedKwh">46.5 кВт·ц</div>
-        <div class="stat-sub" id="deltaSub">Температурын зөрүү ΔT = 40°C</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Бүрэн халаах хугацаа</div>
-        <div class="stat-value" id="chargeTime">5 цаг 10 мин</div>
-        <div class="stat-sub">Шөнийн 9 цагт багтах эсэх</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Байшинг халаах хугацаа</div>
-        <div class="stat-value" id="dischargeTime">7 цаг 16 мин</div>
-        <div class="stat-sub">Дээрх байшингийн алдагдлаар</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Усны тэлэлтийн хэмжээ</div>
-        <div class="stat-value" id="expansionLiters">24 л</div>
-        <div class="stat-sub">Тэлэлтийн сав доод тал нь ~35 л</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3-Р ХЭСЭГ: МОНГОЛЫН ТАРИФ БА ХӨНГӨЛӨЛТ -->
-  <section class="card">
-    <div class="card-title"><span class="badge">3</span> Зардал ба Эдийн засгийн Ашиг (Монголын шөнийн тариф)</div>
-    <div class="grid">
-      <div class="field">
-        <label>Цахилгааны холболтын төрөл</label>
-        <select id="phaseType">
-          <option value="380" selected>380В (Эхний 3,000 кВт·ц үнэгүй + илүү нь 50%)</option>
-          <option value="220">220В (Эхний 1,500 кВт·ц үнэгүй + илүү нь 50%)</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Өдрийн энгийн тариф (₮ / кВт·ц)</label>
-        <input type="number" id="dayTariff" min="100" max="600" step="1" value="285" />
-      </div>
-      <div class="field">
-        <label>Шөнийн суурь тариф (₮ / кВт·ц)</label>
-        <input type="number" id="nightBaseTariff" min="50" max="400" step="1" value="175" />
-      </div>
-      <div class="field">
-        <div class="val-row"><label>Өрхийн бусад шөнийн хэрэглээ</label><span class="val-pill" id="otherNightVal">300 кВт·ц/сар</span></div>
-        <input type="range" id="otherNightKwh" min="0" max="1500" step="50" value="300" />
-      </div>
-      <div class="field">
-        <div class="val-row"><label>Нарны хавтангийн оролцоо</label><span class="val-pill" id="solarShareVal">0 %</span></div>
-        <input type="range" id="solarShare" min="0" max="100" step="5" value="0" />
-      </div>
-      <div class="field">
-        <div class="val-row"><label>Хоногт савыг цэнэглэх тоо</label><span class="val-pill" id="cyclesVal">1.0 удаа</span></div>
-        <input type="range" id="cyclesPerDay" min="0.5" max="2.5" step="0.1" value="1.0" />
-      </div>
-    </div>
-
-    <div class="results-grid">
-      <div class="stat">
-        <div class="stat-label">Сарын нийт шөнийн хэрэглээ</div>
-        <div class="stat-value" id="totalNightMonthly">1,695 кВт·ц</div>
-        <div class="stat-sub" id="freeLimitSub">Үнэгүй лимит: 3,000 кВт·ц</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Сарын халаалтын төлбөр</div>
-        <div class="stat-value" id="monthlyTankCost">0 ₮</div>
-        <div class="stat-sub" id="paidKwhSub">Төлбөртэй хэсэг: 0 кВт·ц (50%)</div>
-      </div>
-      <div class="stat profit">
-        <div class="stat-label">Сарын цэвэр хэмнэлт (Ашиг)</div>
-        <div class="stat-value" id="monthlyProfit">397,575 ₮</div>
-        <div class="stat-sub">Өдрийн энгийн тарифаар халаасантай харьцуулахад</div>
-      </div>
-      <div class="stat profit">
-        <div class="stat-label">Халаалтын улирлын ашиг (7 сар)</div>
-        <div class="stat-value" id="seasonProfit">2,783,025 ₮</div>
-        <div class="stat-sub">10-р сараас 4-р сар дуустал</div>
-      </div>
-    </div>
-
-    <div class="bar-wrap">
-      <div class="bar-row">
-        <div class="bar-head">
-          <span>Хэрэв өдрийн энгийн тарифаар халаасан бол (сард)</span>
-          <span id="dayCostLabel">397,575 ₮</span>
+      <div class="grid">
+        <div class="field">
+          <div class="val-row">
+            <label for="area">Байшингийн талбай</label>
+            <span class="val-pill" id="areaVal">80 м²</span>
+          </div>
+          <input type="range" id="area" min="20" max="300" step="5" value="80" />
         </div>
-        <div class="bar-bg"><div class="bar-fill" id="dayBar" style="width:100%; background:#ef4444;"></div></div>
-      </div>
-      <div class="bar-row">
-        <div class="bar-head">
-          <span>Дулаан хуримтлуулагч + Шөнийн хөнгөлөлтөөр (сард)</span>
-          <span id="nightCostLabel">0 ₮</span>
+
+        <div class="field">
+          <label for="insulation">Дулаалгын чанар</label>
+          <select id="insulation">
+            <option value="55">Сайн дулаалгатай (55 Вт/м²)</option>
+            <option value="80" selected>Дундаж дулаалгатай (80 Вт/м²)</option>
+            <option value="110">Сул дулаалгатай (110 Вт/м²)</option>
+          </select>
         </div>
-        <div class="bar-bg"><div class="bar-fill" id="nightBar" style="width:0%; background:#15803d;"></div></div>
+
+        <div class="field">
+          <label for="outdoorTemp">Гадаах хүйтний хэм</label>
+          <select id="outdoorTemp">
+            <option value="0.65">Намар/Хавар (-10°C орчим)</option>
+            <option value="0.85">Өвлийн дундаж (-25°C орчим)</option>
+            <option value="1.0" selected>Ид хүйтэн (-35°C ... -40°C)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="val-row">
+            <label for="holdHours">Өдөр дулаан барих хугацаа</label>
+            <span class="val-pill" id="holdHoursVal">15 цаг</span>
+          </div>
+          <input type="range" id="holdHours" min="6" max="24" step="1" value="15" />
+        </div>
       </div>
-    </div>
 
-    <div class="note" id="limitExplanation">
-      Тооцооллын тайлбар: Таны 380В холболтын сарын 3,000 кВт·ц үнэгүй лимитэд багтаж байгаа тул халаалтын зардал 0 ₮ гарч байна.
-    </div>
-  </section>
+      <div class="results-grid">
+        <div class="stat">
+          <div class="stat-label">Байшингийн дулаан алдагдал</div>
+          <div class="stat-value" id="heatLossKw">6.4 кВт</div>
+          <div class="stat-sub">Цагт алдах дулааны чадал</div>
+        </div>
 
-  <footer>
-    Тооцоолол нь 21:00–06:00 цагийн шөнийн тарифын хөнгөлөлтийн журам болон усны хувийн дулаан багтаамжид (1.163 Вт·ц/л·°C) үндэслэв.
-  </footer>
-</div>
+        <div class="stat">
+          <div class="stat-label">Хуримтлуулах дулаан</div>
+          <div class="stat-value" id="reqEnergyKwh">96.0 кВт·ц</div>
+          <div class="stat-sub" id="holdHoursSub">15 цагийн дулааны нөөц</div>
+        </div>
 
-<script>
-  const els = {
-    area: document.getElementById('area'),
-    insulation: document.getElementById('insulation'),
-    outdoorTemp: document.getElementById('outdoorTemp'),
-    holdHours: document.getElementById('holdHours'),
-    tankVol: document.getElementById('tankVol'),
-    tempStart: document.getElementById('tempStart'),
-    tempEnd: document.getElementById('tempEnd'),
-    heaterKw: document.getElementById('heaterKw'),
-    phaseType: document.getElementById('phaseType'),
-    dayTariff: document.getElementById('dayTariff'),
-    nightBaseTariff: document.getElementById('nightBaseTariff'),
-    otherNightKwh: document.getElementById('otherNightKwh'),
-    solarShare: document.getElementById('solarShare'),
-    cyclesPerDay: document.getElementById('cyclesPerDay'),
-    syncBtn: document.getElementById('syncBtn')
-  };
+        <div class="stat highlight">
+          <div class="stat-label">Санал болгох сав (ΔT=40°C)</div>
+          <div class="stat-value" id="recTankLiters">2,100 л</div>
+          <div class="stat-sub">Усны хэм 45°C → 85°C үед</div>
+        </div>
 
-  let lastRecTank = 2000;
-  let lastRecHeater = 18;
+        <div class="stat warn">
+          <div class="stat-label">Шаардлагатай ТЭН-ийн чадал</div>
+          <div class="stat-value" id="recHeaterKw">17.5 кВт</div>
+          <div class="stat-sub">Шөнийн 9 цагт амжиж халаах</div>
+        </div>
+      </div>
 
-  function fmtNum(n) {
-    return Math.round(n).toLocaleString('en-US');
-  }
+      <button type="button" class="btn-primary" id="syncBtn">
+        Санал болгосон сав ба ТЭН-ийг доорх тооцоолол руу шилжүүлэх ↓
+      </button>
+    </section>
 
-  function fmtHours(h) {
-    if (!isFinite(h) || h <= 0) return '0 мин';
-    const hrs = Math.floor(h);
-    const mins = Math.round((h - hrs) * 60);
-    if (hrs === 0) return `${mins} мин`;
-    if (mins === 0) return `${hrs} цаг`;
-    return `${hrs} цаг ${mins} мин`;
-  }
+    <!-- 2-Р ХЭСЭГ: СОНГОСОН САВНЫ ДУЛААНЫ НӨӨЦ БА БАРИХ ХУГАЦАА -->
+    <section class="card">
+      <div class="card-title">
+        <span class="badge">2</span>
+        <span>Сонгосон савны дулааны нөөц ба барих хугацаа</span>
+      </div>
 
-  function calculate() {
-    // 1. Байшингийн тооцоо
-    const area = parseFloat(els.area.value);
-    const ins = parseFloat(els.insulation.value);
-    const tempFactor = parseFloat(els.outdoorTemp.value);
-    const holdHours = parseFloat(els.holdHours.value);
+      <div class="grid">
+        <div class="field">
+          <div class="val-row">
+            <label for="tankVol">Савны багтаамж (литр)</label>
+            <span class="val-pill" id="tankVolVal">1,000 л</span>
+          </div>
+          <input type="range" id="tankVol" min="200" max="4000" step="50" value="1000" />
+        </div>
 
-    document.getElementById('areaVal').textContent = `${area} м²`;
-    document.getElementById('holdHoursVal').textContent = `${holdHours} цаг`;
+        <div class="field">
+          <div class="val-row">
+            <label for="tempStart">Усны эхлэх хэм</label>
+            <span class="val-pill" id="tempStartVal">45 °C</span>
+          </div>
+          <input type="range" id="tempStart" min="20" max="75" step="1" value="45" />
+        </div>
 
-    const heatLossKw = (area * ins * tempFactor) / 1000;
-    const reqEnergyKwh = heatLossKw * holdHours;
-    // ΔT = 40°C үед 1 литр ус 0.04652 кВт·ц дулаан хадгална
-    const recTankLiters = Math.ceil((reqEnergyKwh / 0.04652) / 50) * 50;
-    // Шөнийн 9 цагт савыг халаах + тухайн шөнийн байшингийн дулаан алдагдлыг нөхөх
-    const recHeaterKw = Math.max(3, Math.ceil(((reqEnergyKwh / 9) + heatLossKw) * 2) / 2);
+        <div class="field">
+          <div class="val-row">
+            <label for="tempEnd">Усны эцсийн хэм</label>
+            <span class="val-pill" id="tempEndVal">85 °C</span>
+          </div>
+          <input type="range" id="tempEnd" min="50" max="95" step="1" value="85" />
+        </div>
 
-    lastRecTank = Math.min(4000, Math.max(200, recTankLiters));
-    lastRecHeater = Math.min(36, Math.max(2, recHeaterKw));
+        <div class="field">
+          <div class="val-row">
+            <label for="heaterKw">ТЭН / Халаагчийн чадал</label>
+            <span class="val-pill" id="heaterKwVal">9.0 кВт</span>
+          </div>
+          <input type="range" id="heaterKw" min="2" max="36" step="0.5" value="9" />
+        </div>
+      </div>
 
-    document.getElementById('heatLossKw').textContent = `${heatLossKw.toFixed(1)} кВт`;
-    document.getElementById('reqEnergyKwh').textContent = `${reqEnergyKwh.toFixed(1)} кВт·ц`;
-    document.getElementById('holdHoursSub').textContent = `${holdHours} цагийн нөөц`;
-    document.getElementById('recTankLiters').textContent = `${fmtNum(recTankLiters)} л`;
-    document.getElementById('recHeaterKw').textContent = `${recHeaterKw.toFixed(1)} кВт`;
+      <div class="results-grid">
+        <div class="stat highlight">
+          <div class="stat-label">Нэг удаа нөөцлөх дулаан</div>
+          <div class="stat-value" id="storedKwh">46.5 кВт·ц</div>
+          <div class="stat-sub" id="deltaSub">Температурын зөрүү ΔT = 40°C</div>
+        </div>
 
-    // 2. Савны тооцоо
-    const tankVol = parseFloat(els.tankVol.value);
-    let tempStart = parseFloat(els.tempStart.value);
-    let tempEnd = parseFloat(els.tempEnd.value);
-    if (tempEnd <= tempStart) {
-      tempEnd = tempStart + 5;
-      els.tempEnd.value = tempEnd;
-    }
-    const heaterKw = parseFloat(els.heaterKw.value);
-    const deltaT = tempEnd - tempStart;
+        <div class="stat">
+          <div class="stat-label">Бүрэн халаах хугацаа</div>
+          <div class="stat-value" id="chargeTime">5 цаг 10 мин</div>
+          <div class="stat-sub" id="chargeStatusSub">Шөнийн 9 цагт багтана</div>
+        </div>
 
-    document.getElementById('tankVolVal').textContent = `${fmtNum(tankVol)} л`;
-    document.getElementById('tempStartVal').textContent = `${tempStart} °C`;
-    document.getElementById('tempEndVal').textContent = `${tempEnd} °C`;
-    document.getElementById('heaterKwVal').textContent = `${heaterKw.toFixed(1)} кВт`;
+        <div class="stat">
+          <div class="stat-label">Байшинг халаах бодит хугацаа</div>
+          <div class="stat-value" id="dischargeTime">7 цаг 16 мин</div>
+          <div class="stat-sub" id="dischargeSub">80 м² байшингийн алдагдлаар</div>
+        </div>
 
-    const storedKwh = tankVol * 0.001163 * deltaT;
-    const chargeHours = storedKwh / heaterKw;
-    const dischargeHours = storedKwh / heatLossKw;
-    const expansionLiters = tankVol * (deltaT * 0.0006);
+        <div class="stat">
+          <div class="stat-label">Усны тэлэлтийн хэмжээ</div>
+          <div class="stat-value" id="expansionLiters">24 л</div>
+          <div class="stat-sub" id="expTankSub">Тэлэлтийн сав доод тал нь ~35 л</div>
+        </div>
+      </div>
 
-    document.getElementById('storedKwh').textContent = `${storedKwh.toFixed(1)} кВт·ц`;
-    document.getElementById('deltaSub').textContent = `Температурын зөрүү ΔT = ${deltaT}°C`;
-    document.getElementById('chargeTime').textContent = fmtHours(chargeHours);
-    document.getElementById('dischargeTime').textContent = fmtHours(dischargeHours);
-    document.getElementById('expansionLiters').textContent = `${Math.round(expansionLiters)} л`;
+      <!-- СОНГОСОН САВ БА ЗОРИЛТОТ ХУГАЦААНЫ ХАРЬЦУУЛАЛТ -->
+      <div class="comparison-box shortage" id="comparisonBox">
+        <div class="comp-header">
+          <div class="comp-title" id="compTitle">Зорилтот хугацаанаас 7 цаг 44 мин дутуу барина</div>
+          <span class="comp-badge" id="compBadge">48% хүрэлцэнэ</span>
+        </div>
+        <p class="comp-desc" id="compDesc">
+          Таны сонгосон <strong>80 м²</strong> (дулаан алдагдал <strong>6.4 кВт</strong>) байшинд энэ <strong>1,000 л</strong> сав нь <strong>7 цаг 16 мин</strong> дулаан барина. Энэ нь таны хүссэн <strong>15 цагаас</strong> богино тул өдрийн цагаар нэмэлтээр халаах шаардлага гарна.
+        </p>
+        <div class="progress-meta">
+          <span id="progActualLabel">Бодит барих: 7 цаг 16 мин</span>
+          <span id="progTargetLabel">Зорилт: 15 цаг 0 мин</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="compProgressFill" style="width: 48%; background-color: #d97706;"></div>
+        </div>
+        <button type="button" class="btn-quick-match" id="quickMatchTankBtn">
+          Санал болгосон 2,100 л сав дээр тааруулах
+        </button>
+      </div>
+    </section>
 
-    // 3. Зардал ба Монголын шөнийн хөнгөлөлтийн тооцоо
-    const phase = els.phaseType.value; // "380" эсвэл "220"
-    const freeLimit = phase === '380' ? 3000 : 1500;
-    const dayTariff = Math.max(0, parseFloat(els.dayTariff.value) || 0);
-    const nightBaseTariff = Math.max(0, parseFloat(els.nightBaseTariff.value) || 0);
-    const night50Tariff = nightBaseTariff * 0.5;
-    const otherNightKwh = parseFloat(els.otherNightKwh.value);
-    const solarShare = parseFloat(els.solarShare.value) / 100;
-    const cyclesPerDay = parseFloat(els.cyclesPerDay.value);
+    <!-- 3-Р ХЭСЭГ: ЗАРДАЛ БА ЭДИЙН ЗАСГИЙН АШИГ (МОНГОЛЫН ШӨНИЙН ТАРИФ) -->
+    <section class="card">
+      <div class="card-title">
+        <span class="badge">3</span>
+        <span>Зардал ба Эдийн засгийн Ашиг (Монголын шөнийн тариф)</span>
+      </div>
 
-    document.getElementById('otherNightVal').textContent = `${fmtNum(otherNightKwh)} кВт·ц/сар`;
-    document.getElementById('solarShareVal').textContent = `${Math.round(solarShare * 100)} %`;
-    document.getElementById('cyclesVal').textContent = `${cyclesPerDay.toFixed(1)} удаа`;
+      <div class="grid">
+        <div class="field">
+          <label for="phaseType">Цахилгааны холболтын төрөл</label>
+          <select id="phaseType">
+            <option value="380" selected>380В: Эхний 3,000 кВт·ц үнэгүй + илүү нь 50%</option>
+            <option value="220">220В: Эхний 1,500 кВт·ц үнэгүй + илүү нь 50%</option>
+          </select>
+        </div>
 
-    // Савны сүлжээнээс авах сарын эрчим хүч (нарны оролцоог хассан)
-    const monthlyTankGridKwh = storedKwh * cyclesPerDay * 30 * (1 - solarShare);
-    const totalNightMonthly = monthlyTankGridKwh + otherNightKwh;
+        <div class="field">
+          <label for="dayTariff">Өдрийн энгийн тариф (₮ / кВт·ц)</label>
+          <input type="number" id="dayTariff" min="50" max="1000" step="1" value="285" />
+        </div>
 
-    // Өрхийн бусад хэрэглээ эхлээд үнэгүй лимитээс хасагдана гэж үзвэл саванд үлдэх үнэгүй лимит:
-    const remainingFreeForTank = Math.max(0, freeLimit - otherNightKwh);
-    const tankPaidKwh = Math.max(0, monthlyTankGridKwh - remainingFreeForTank);
-    const monthlyTankCost = tankPaidKwh * night50Tariff;
+        <div class="field">
+          <label for="nightBaseTariff">Шөнийн суурь тариф (₮ / кВт·ц)</label>
+          <input type="number" id="nightBaseTariff" min="30" max="600" step="1" value="175" />
+        </div>
 
-    // Хэрэв савгүйгээр өдрийн энгийн тарифаар ижил хэмжээний дулаан авсан бол гарах зардал
-    const monthlyDayEquivalentCost = (storedKwh * cyclesPerDay * 30) * dayTariff;
-    const monthlyProfit = Math.max(0, monthlyDayEquivalentCost - monthlyTankCost);
-    const seasonProfit = monthlyProfit * 7;
+        <div class="field">
+          <div class="val-row">
+            <label for="otherNightKwh">Өрхийн бусад шөнийн хэрэглээ</label>
+            <span class="val-pill" id="otherNightVal">300 кВт·ц/сар</span>
+          </div>
+          <input type="range" id="otherNightKwh" min="0" max="1500" step="50" value="300" />
+        </div>
 
-    document.getElementById('totalNightMonthly').textContent = `${fmtNum(totalNightMonthly)} кВт·ц`;
-    document.getElementById('freeLimitSub').textContent = `Үнэгүй лимит: ${fmtNum(freeLimit)} кВт·ц (${phase}В)`;
-    document.getElementById('monthlyTankCost').textContent = `${fmtNum(monthlyTankCost)} ₮`;
-    document.getElementById('paidKwhSub').textContent =
-      tankPaidKwh > 0
-        ? `Лимит давсан: ${fmtNum(tankPaidKwh)} кВт·ц × ${night50Tariff.toFixed(1)} ₮`
-        : `Лимит дотор багтсан (0 ₮)`;
+        <div class="field">
+          <div class="val-row">
+            <label for="solarShare">Нарны хавтангийн оролцоо</label>
+            <span class="val-pill" id="solarShareVal">0 %</span>
+          </div>
+          <input type="range" id="solarShare" min="0" max="100" step="5" value="0" />
+        </div>
 
-    document.getElementById('monthlyProfit').textContent = `${fmtNum(monthlyProfit)} ₮`;
-    document.getElementById('seasonProfit').textContent = `${fmtNum(seasonProfit)} ₮`;
+        <div class="field">
+          <div class="val-row">
+            <label for="cyclesPerDay">Хоногт савыг цэнэглэх тоо</label>
+            <span class="val-pill" id="cyclesVal">1.0 удаа</span>
+          </div>
+          <input type="range" id="cyclesPerDay" min="0.5" max="2.5" step="0.1" value="1.0" />
+        </div>
+      </div>
 
-    document.getElementById('dayCostLabel').textContent = `${fmtNum(monthlyDayEquivalentCost)} ₮`;
-    document.getElementById('nightCostLabel').textContent = `${fmtNum(monthlyTankCost)} ₮`;
+      <div class="results-grid">
+        <div class="stat">
+          <div class="stat-label">Сарын нийт шөнийн хэрэглээ</div>
+          <div class="stat-value" id="totalNightMonthly">1,696 кВт·ц</div>
+          <div class="stat-sub" id="freeLimitSub">Үнэгүй лимит: 3,000 кВт·ц</div>
+        </div>
 
-    const nightPct = monthlyDayEquivalentCost > 0
-      ? Math.min(100, (monthlyTankCost / monthlyDayEquivalentCost) * 100)
-      : 0;
-    document.getElementById('nightBar').style.width = `${nightPct}%`;
+        <div class="stat">
+          <div class="stat-label">Сарын халаалтын төлбөр</div>
+          <div class="stat-value" id="monthlyTankCost">0 ₮</div>
+          <div class="stat-sub" id="paidKwhSub">Лимит дотор багтсан (0 ₮)</div>
+        </div>
 
-    const expEl = document.getElementById('limitExplanation');
-    if (tankPaidKwh === 0) {
-      expEl.textContent = `Тайлбар: Таны ${phase}В холболтын сарын ${fmtNum(freeLimit)} кВт·ц үнэгүй лимитэд өрхийн хэрэглээ (${fmtNum(otherNightKwh)} кВт·ц) болон дулаан хуримтлуулагч (${fmtNum(monthlyTankGridKwh)} кВт·ц) бүрэн багтаж байгаа тул халаалтын цахилгааны төлбөр 0 ₮ гарч байна.`;
-    } else {
-      expEl.textContent = `Тайлбар: Нийт шөнийн хэрэглээ ${fmtNum(freeLimit)} кВт·ц үнэгүй лимитээс давсан тул савны халаалтын ${fmtNum(tankPaidKwh)} кВт·ц хэрэглээг шөнийн 50% хөнгөлөлттэй буюу ${night50Tariff.toFixed(1)} ₮/кВт·ц тарифаар тооцов.`;
-    }
-  }
+        <div class="stat profit">
+          <div class="stat-label">Сарын цэвэр хэмнэлт (Ашиг)</div>
+          <div class="stat-value" id="monthlyProfit">397,746 ₮</div>
+          <div class="stat-sub">Өдрийн энгийн тарифаар халаасантай харьцуулахад</div>
+        </div>
 
-  Object.values(els).forEach(el => {
-    if (el && el.tagName !== 'BUTTON') {
-      el.addEventListener('input', calculate);
-      el.addEventListener('change', calculate);
-    }
-  });
+        <div class="stat profit">
+          <div class="stat-label">Халаалтын улирлын нийт ашиг (7 сар)</div>
+          <div class="stat-value" id="seasonProfit">2,784,222 ₮</div>
+          <div class="stat-sub">10-р сараас 4-р сар дуустал</div>
+        </div>
+      </div>
 
-  els.syncBtn.addEventListener('click', () => {
-    els.tankVol.value = lastRecTank;
-    els.heaterKw.value = lastRecHeater;
-    calculate();
-    els.tankVol.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
+      <div class="bar-wrap">
+        <div class="bar-row">
+          <div class="bar-head">
+            <span>Өдрийн энгийн тарифаар халаасан бол (сард)</span>
+            <span id="dayCostLabel">397,746 ₮</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" id="dayBar" style="width: 100%; background: #ef4444;"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head">
+            <span>Дулаан хуримтлуулагч + Шөнийн хөнгөлөлтөөр (сард)</span>
+            <span id="nightCostLabel">0 ₮</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" id="nightBar" style="width: 0%; background: #15803d;"></div>
+          </div>
+        </div>
+      </div>
 
-  calculate();
-</script>
+      <div class="note" id="limitExplanation">
+        Тайлбар: Таны 380В холболтын сарын 3,000 кВт·ц үнэгүй лимитэд өрхийн хэрэглээ (300 кВт·ц) болон дулаан хуримтлуулагч (1,396 кВт·ц) бүрэн багтаж байгаа тул халаалтын цахилгааны төлбөр 0 ₮ гарч байна.
+      </div>
+    </section>
+
+    <footer>
+      Тооцоолол нь 21:00–06:00 цагийн шөнийн тарифын хөнгөлөлтийн журам болон усны хувийн дулаан багтаамжид (1.163 Вт·ц/л·°C) үндэслэв.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const els = {
+        area: document.getElementById('area'),
+        insulation: document.getElementById('insulation'),
+        outdoorTemp: document.getElementById('outdoorTemp'),
+        holdHours: document.getElementById('holdHours'),
+        tankVol: document.getElementById('tankVol'),
+        tempStart: document.getElementById('tempStart'),
+        tempEnd: document.getElementById('tempEnd'),
+        heaterKw: document.getElementById('heaterKw'),
+        phaseType: document.getElementById('phaseType'),
+        dayTariff: document.getElementById('dayTariff'),
+        nightBaseTariff: document.getElementById('nightBaseTariff'),
+        otherNightKwh: document.getElementById('otherNightKwh'),
+        solarShare: document.getElementById('solarShare'),
+        cyclesPerDay: document.getElementById('cyclesPerDay'),
+        syncBtn: document.getElementById('syncBtn'),
+        quickMatchTankBtn: document.getElementById('quickMatchTankBtn')
+      };
+
+      let currentRecTank = 2100;
+      let currentRecHeater = 17.5;
+
+      function fmtNum(val) {
+        return Math.round(val).toLocaleString('en-US');
+      }
+
+      function fmtHours(hoursFloat) {
+        if (!isFinite(hoursFloat) || hoursFloat <= 0) return '0 мин';
+        const totalMins = Math.round(hoursFloat * 60);
+        const h = Math.floor(totalMins / 60);
+        const m = totalMins % 60;
+        if (h === 0) return `${m} мин`;
+        if (m === 0) return `${h} цаг`;
+        return `${h} цаг ${m} мин`;
+      }
+
+      function calculateAll() {
+        // --- 1-Р ХЭСЭГ: БАЙШИНГИЙН ТООЦОО ---
+        const area = parseFloat(els.area.value) || 80;
+        const insWm2 = parseFloat(els.insulation.value) || 80;
+        const tempFactor = parseFloat(els.outdoorTemp.value) || 1.0;
+        const holdHours = parseFloat(els.holdHours.value) || 15;
+
+        document.getElementById('areaVal').textContent = `${area} м²`;
+        document.getElementById('holdHoursVal').textContent = `${holdHours} цаг`;
+
+        const heatLossKw = (area * insWm2 * tempFactor) / 1000;
+        const reqEnergyKwh = heatLossKw * holdHours;
+
+        // ΔT = 40°C үед 1 литр ус 0.04652 кВт·ц дулаан хадгална
+        const rawRecTank = reqEnergyKwh / 0.04652;
+        const recTankLiters = Math.ceil(rawRecTank / 50) * 50;
+
+        // Шөнийн 9 цагт савыг халаах + тухайн шөнийн байшингийн дулаан алдагдлыг нөхөх ТЭН
+        const recHeaterKw = Math.max(3, Math.ceil(((reqEnergyKwh / 9) + heatLossKw) * 2) / 2);
+
+        currentRecTank = Math.min(4000, Math.max(200, recTankLiters));
+        currentRecHeater = Math.min(36, Math.max(2, recHeaterKw));
+
+        document.getElementById('heatLossKw').textContent = `${heatLossKw.toFixed(1)} кВт`;
+        document.getElementById('reqEnergyKwh').textContent = `${reqEnergyKwh.toFixed(1)} кВт·ц`;
+        document.getElementById('holdHoursSub').textContent = `${holdHours} цагийн дулааны нөөц`;
+        document.getElementById('recTankLiters').textContent = `${fmtNum(recTankLiters)} л`;
+        document.getElementById('recHeaterKw').textContent = `${recHeaterKw.toFixed(1)} кВт`;
+
+        // --- 2-Р ХЭСЭГ: СОНГОСОН САВНЫ ТООЦОО ---
+        const tankVol = parseFloat(els.tankVol.value) || 1000;
+        let tempStart = parseFloat(els.tempStart.value) || 45;
+        let tempEnd = parseFloat(els.tempEnd.value) || 85;
+        if (tempEnd <= tempStart) {
+          tempEnd = tempStart + 5;
+          els.tempEnd.value = tempEnd;
+        }
+        const heaterKw = parseFloat(els.heaterKw.value) || 9;
+        const deltaT = tempEnd - tempStart;
+
+        document.getElementById('tankVolVal').textContent = `${fmtNum(tankVol)} л`;
+        document.getElementById('tempStartVal').textContent = `${tempStart} °C`;
+        document.getElementById('tempEndVal').textContent = `${tempEnd} °C`;
+        document.getElementById('heaterKwVal').textContent = `${heaterKw.toFixed(1)} кВт`;
+
+        const storedKwh = tankVol * 0.001163 * deltaT;
+        const chargeHours = storedKwh / heaterKw;
+        const actualHoldHours = heatLossKw > 0 ? (storedKwh / heatLossKw) : 0;
+        const expansionLiters = tankVol * (deltaT * 0.0006);
+        const minExpansionTank = Math.ceil((expansionLiters * 1.45) / 5) * 5;
+
+        document.getElementById('storedKwh').textContent = `${storedKwh.toFixed(1)} кВт·ц`;
+        document.getElementById('deltaSub').textContent = `Температурын зөрүү ΔT = ${deltaT}°C`;
+        document.getElementById('chargeTime').textContent = fmtHours(chargeHours);
+        document.getElementById('chargeStatusSub').textContent =
+          chargeHours <= 9
+            ? 'Шөнийн 9 цагт бүрэн хална'
+            : 'Шөнийн 9 цагт амжихгүй (ТЭН нэмэх)';
+        document.getElementById('dischargeTime').textContent = fmtHours(actualHoldHours);
+        document.getElementById('dischargeSub').textContent = `${area} м² байшингийн алдагдлаар`;
+        document.getElementById('expansionLiters').textContent = `${Math.round(expansionLiters)} л`;
+        document.getElementById('expTankSub').textContent = `Тэлэлтийн сав доод тал нь ~${Math.max(12, minExpansionTank)} л`;
+
+        // --- ХАРЬЦУУЛАЛТЫН ХАЙРЦАГ (Сонгосон сав vs Зорилтот хугацаа) ---
+        const compBox = document.getElementById('comparisonBox');
+        const compTitle = document.getElementById('compTitle');
+        const compBadge = document.getElementById('compBadge');
+        const compDesc = document.getElementById('compDesc');
+        const compFill = document.getElementById('compProgressFill');
+        const quickBtn = document.getElementById('quickMatchTankBtn');
+
+        const ratioPct = holdHours > 0 ? Math.round((actualHoldHours / holdHours) * 100) : 100;
+        const diffHours = actualHoldHours - holdHours;
+
+        document.getElementById('progActualLabel').textContent = `Бодит барих: ${fmtHours(actualHoldHours)}`;
+        document.getElementById('progTargetLabel').textContent = `Зорилт: ${fmtHours(holdHours)}`;
+
+        // 5 минутын (0.08 цаг) хүлцэлтэйгээр хүрэлцэх эсэхийг шалгах
+        if (diffHours < -0.08) {
+          const shortStr = fmtHours(Math.abs(diffHours));
+          const isSevere = ratioPct < 65;
+          compBox.className = `comparison-box ${isSevere ? 'severe-shortage' : 'shortage'}`;
+          compTitle.textContent = `Зорилтот хугацаанаас ${shortStr} дутуу барина`;
+          compBadge.textContent = `${ratioPct}% хүрэлцэнэ`;
+          compDesc.innerHTML = `Таны сонгосон <strong>${area} м²</strong> (дулаан алдагдал <strong>${heatLossKw.toFixed(1)} кВт</strong>) байшинд энэ <strong>${fmtNum(tankVol)} л</strong> сав нь <strong>${fmtHours(actualHoldHours)}</strong> дулаан барина. Энэ нь таны хүссэн <strong>${holdHours} цагаас</strong> ${shortStr}-аар богино тул өдрийн цагаар нэмэлтээр халаах шаардлага гарна.`;
+          compFill.style.width = `${Math.min(100, Math.max(5, ratioPct))}%`;
+          compFill.style.backgroundColor = isSevere ? '#dc2626' : '#d97706';
+
+          // Одоогийн ΔT дээр зорилтот цагийг хангах савны хэмжээг тооцож товч дээр харуулах
+          const targetTankForDelta = Math.min(4000, Math.max(200, Math.ceil((reqEnergyKwh / (0.001163 * deltaT)) / 50) * 50));
+          quickBtn.textContent = `Зорилтот ${holdHours} цагийг хангах ${fmtNum(targetTankForDelta)} л сав дээр тааруулах`;
+          quickBtn.dataset.targetVol = targetTankForDelta;
+          quickBtn.classList.remove('hidden');
+        } else {
+          const extraStr = fmtHours(Math.max(0, diffHours));
+          compBox.className = 'comparison-box sufficient';
+          compTitle.textContent =
+            diffHours > 0.1
+              ? `Бүрэн хангалттай (+${extraStr} илүү нөөцтэй)`
+              : `Бүрэн хангалттай (Зорилтот хугацаанд яг таарна)`;
+          compBadge.textContent = `${ratioPct}% хангана`;
+          compDesc.innerHTML = `Таны сонгосон <strong>${area} м²</strong> (дулаан алдагдал <strong>${heatLossKw.toFixed(1)} кВт</strong>) байшинд энэ <strong>${fmtNum(tankVol)} л</strong> сав нь <strong>${fmtHours(actualHoldHours)}</strong> дулаан барьж, таны хүссэн <strong>${holdHours} цагийн</strong> хэрэгцээг бүрэн хангана.`;
+          compFill.style.width = '100%';
+          compFill.style.backgroundColor = '#15803d';
+          quickBtn.classList.add('hidden');
+        }
+
+        // --- 3-Р ХЭСЭГ: МОНГОЛЫН ШӨНИЙН ТАРИФ БА АШИГ ---
+        const phase = els.phaseType.value; // '380' эсвэл '220'
+        const freeLimit = phase === '380' ? 3000 : 1500;
+        const dayTariff = Math.max(0, parseFloat(els.dayTariff.value) || 0);
+        const nightBaseTariff = Math.max(0, parseFloat(els.nightBaseTariff.value) || 0);
+        const night50Tariff = nightBaseTariff * 0.5;
+        const otherNightKwh = parseFloat(els.otherNightKwh.value) || 0;
+        const solarShare = (parseFloat(els.solarShare.value) || 0) / 100;
+        const cyclesPerDay = parseFloat(els.cyclesPerDay.value) || 1.0;
+
+        document.getElementById('otherNightVal').textContent = `${fmtNum(otherNightKwh)} кВт·ц/сар`;
+        document.getElementById('solarShareVal').textContent = `${Math.round(solarShare * 100)} %`;
+        document.getElementById('cyclesVal').textContent = `${cyclesPerDay.toFixed(1)} удаа`;
+
+        const monthlyTankGridKwh = storedKwh * cyclesPerDay * 30 * (1 - solarShare);
+        const totalNightMonthly = monthlyTankGridKwh + otherNightKwh;
+
+        // Өрхийн бусад хэрэглээ эхлээд үнэгүй лимитээс хасагдаж, үлдсэн үнэгүй лимит савны халаалтад ногдоно
+        const remainingFreeForTank = Math.max(0, freeLimit - otherNightKwh);
+        const tankPaidKwh = Math.max(0, monthlyTankGridKwh - remainingFreeForTank);
+        const monthlyTankCost = tankPaidKwh * night50Tariff;
+
+        // Өдрийн энгийн тарифаар ижил дулаан авсан бол гарах зардал
+        const monthlyDayCost = (storedKwh * cyclesPerDay * 30) * dayTariff;
+        const monthlyProfit = Math.max(0, monthlyDayCost - monthlyTankCost);
+        const seasonProfit = monthlyProfit * 7;
+
+        document.getElementById('totalNightMonthly').textContent = `${fmtNum(totalNightMonthly)} кВт·ц`;
+        document.getElementById('freeLimitSub').textContent = `Үнэгүй лимит: ${fmtNum(freeLimit)} кВт·ц (${phase}В)`;
+        document.getElementById('monthlyTankCost').textContent = `${fmtNum(monthlyTankCost)} ₮`;
+        document.getElementById('paidKwhSub').textContent =
+          tankPaidKwh > 0
+            ? `Лимит давсан: ${fmtNum(tankPaidKwh)} кВт·ц × ${night50Tariff.toFixed(1)} ₮`
+            : `Лимит дотор багтсан (0 ₮)`;
+
+        document.getElementById('monthlyProfit').textContent = `${fmtNum(monthlyProfit)} ₮`;
+        document.getElementById('seasonProfit').textContent = `${fmtNum(seasonProfit)} ₮`;
+
+        document.getElementById('dayCostLabel').textContent = `${fmtNum(monthlyDayCost)} ₮`;
+        document.getElementById('nightCostLabel').textContent = `${fmtNum(monthlyTankCost)} ₮`;
+
+        const nightBarPct = monthlyDayCost > 0 ? Math.min(100, (monthlyTankCost / monthlyDayCost) * 100) : 0;
+        document.getElementById('nightBar').style.width = `${nightBarPct}%`;
+
+        const expEl = document.getElementById('limitExplanation');
+        if (tankPaidKwh === 0) {
+          expEl.textContent = `Тайлбар: Таны ${phase}В холболтын сарын ${fmtNum(freeLimit)} кВт·ц үнэгүй лимитэд өрхийн хэрэглээ (${fmtNum(otherNightKwh)} кВт·ц) болон дулаан хуримтлуулагч (${fmtNum(monthlyTankGridKwh)} кВт·ц) бүрэн багтаж байгаа тул халаалтын цахилгааны төлбөр 0 ₮ гарч байна.`;
+        } else {
+          expEl.textContent = `Тайлбар: Сарын нийт шөнийн хэрэглээ (${fmtNum(totalNightMonthly)} кВт·ц) нь ${phase}В холболтын ${fmtNum(freeLimit)} кВт·ц үнэгүй лимитээс давсан тул савны халаалтын илүү гарсан ${fmtNum(tankPaidKwh)} кВт·ц хэрэглээг шөнийн 50% хөнгөлөлттэй буюу ${night50Tariff.toFixed(1)} ₮/кВт·ц тарифаар тооцов.`;
+        }
+      }
+
+      Object.values(els).forEach((el) => {
+        if (el && el.tagName !== 'BUTTON') {
+          el.addEventListener('input', calculateAll);
+          el.addEventListener('change', calculateAll);
+        }
+      });
+
+      els.syncBtn.addEventListener('click', () => {
+        els.tankVol.value = currentRecTank;
+        els.heaterKw.value = currentRecHeater;
+        calculateAll();
+        els.tankVol.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      els.quickMatchTankBtn.addEventListener('click', () => {
+        const targetVol = parseFloat(els.quickMatchTankBtn.dataset.targetVol) || currentRecTank;
+        els.tankVol.value = targetVol;
+        calculateAll();
+      });
+
+      calculateAll();
+    })();
+  </script>
 </body>
 </html>
